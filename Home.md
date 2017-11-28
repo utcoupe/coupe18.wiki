@@ -42,5 +42,5 @@
     - [`pico_flexx`](wiki/drivers_pico_flexx) : se connecte à la caméra ToF et publie le nuage de points 3D brut.
     - [`ax12`](wiki/drivers_ax12) : se connecte aux servos AX12 et éxecute les commandes de mouvement reçues depuis `movement/actuators`.
     - [`ard_asserv`](wiki/drivers_ard_asserv) : se connecte à l'arduino gérant l'asservissement et envoie les requêtes d'action de `navigation/navigator`. Retourne le statut de l'asserv et les données d'odométrie.
-    - [`ard_others`](wiki/drivers_ard_others) : se connecte à l'arduino gérant les moteurs et servomoteurs et envoie les requêtes d'action de `movement/actuators`.
+    - [`ard_others`](wiki/drivers_ard_others) : se connecte à l'arduino gérant les moteurs et servomoteurs et envoie les requêtes d'action de `movement/actuators`. Retourne les données des capteurs branchés à l'arduino (e.g. ceinture).
     - [`ard_hmi`](wiki/drivers_ard_hmi) : se connecte à l'arduino gérant l'écran de sélection de stratégie/couleur d'équipe et remonte les informations sélectionnées à `ai/scheduler`.
