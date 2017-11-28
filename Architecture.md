@@ -1,34 +1,34 @@
 Accueil
 
-Architecture Arduinos
+## Architecture Arduinos
 - asserv
 - others
 - hmi
 
-Architecture ROS
-- feedback
+## Architecture ROS
+- **feedback**
     - webclient
     - rviz
     - simulator?
-- ai
+- **ai**
     - scheduler
     - scripts
     - timer
-- memory
+- **memory**
     - map
     - definitions
-- navigation
+- **navigation**
     - navigator
     - pathfinder
     - collisions
-- movement
+- **movement**
     - actuators
-- perception
+- **perception**
     - localizer
-- processing
+- **processing**
     - lidar_objects
     - belt_interpreter
-- drivers
+- **drivers**
     - lidar
     - imu
     - displacement
