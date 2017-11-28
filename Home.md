@@ -1,6 +1,7 @@
 # Architecture générale
 - Installation
 - Schéma d'architecture
+[[https://github.com/utcoupe/coupe18/blob/master/doc/software_architecture/simple_links.png|alt=simple_architecture_links]]
 
 # Documentation technique
 ### Architecture Arduinos
