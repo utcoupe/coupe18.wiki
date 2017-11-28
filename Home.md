@@ -1,6 +1,6 @@
 # Architecture générale
 - Installation
-- Schéma d'architecture
+- Schéma d'architecture (dégueulasse oui, j'accepte tout don de schéma venant d'une âme charitable ^^')
 [[https://github.com/utcoupe/coupe18/blob/master/doc/software_architecture/simple_links.png|alt=simple_architecture_links]]
 
 # Documentation technique
