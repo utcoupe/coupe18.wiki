@@ -28,6 +28,9 @@
     - [`actuators`](wiki/movement_actuators) : sert de dispatcher de requêtes d'actions de mouvement (commande de moteurs, servos,  glissières... autres que l'asservissement) vers le bon driver connecté au moteur en question à commander.
 - **recognition**
     - [`localizer`](wiki/recognition_localizer) : écoute les données de tous les capteurs pour ensuite publier une estimation la plus précise possible de la position du robot.
+    - [`enemy_tracker`](wiki/recognition_enemy_tracker) : écoute les données des capteurs pour identifier les positions des robots, en les trackant au cours du temps.
+    - [`cp_recognizer`](wiki/recognition_cp_recognizer) : utilise la caméra RGB pour reconnaitre le plan de construction (spécifique 2018).
+    - [`cube_finder`](wiki/recognition_cube_finder) : utilise les données filtrées de `lidar_objects` et données brutes pour trouver les positions des cubes (spécifique 2018).
 - **processing**
     - [`lidar_objects`](wiki/processing_lidar_objects) : écoute les points bruts du lidar pour reconnaître et publier une listes de segments et cercles trackés au cours du temps.
     - [`belt_interpreter`](wiki/processing_lidar_objects) : écoute les données brutes de la ceinture et interprete si les distances trouvées visent un mur statique de la map ou un objet inconnu.
