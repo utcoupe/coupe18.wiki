@@ -2,6 +2,8 @@
 - Installation
 - Schéma d'architecture (dégueulasse oui, j'accepte tout don de schéma venant d'une âme charitable ^^')
 [[https://github.com/utcoupe/coupe18/blob/master/doc/software_architecture/simple_links.png|alt=simple_architecture_links]]
+- Processus de démarrage, mise en jeu et arrêt du système :
+ [[https://github.com/utcoupe/coupe18/blob/master/doc/software_architecture/system_init_workflow.png|alt=system_init_workflow]]
 
 # Documentation technique
 ### Architecture Arduinos
