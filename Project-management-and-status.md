@@ -1,0 +1,123 @@
+# General TODO
+
+This page enumerates the main tasks the team needs to develop in order to have a functional system.
+
+## ~~1. Navigation stack~~
+
+- **Can go from point A to point B by following a path with several waypoints.**
+
+## 2. Collisions stack
+
+- **Listens to one belt sensor and stops when there is a collision.**
+- **Stops and waits for the path to be clear. 5 seconds stopped => cancel navigation.**
+
+#### TODO
+- [ ] Refactor collisions
+    - [x] Navigator manually activates collision
+    - [ ] Scheduler can choose collision activation
+- [x] Bug asserv (double commands)
+
+## 3. Game management
+
+- **Basic scheduler, jack and game_status management**
+- **Stops at the end of the game, all nodes**
+
+#### TODO
+- [ ] Implement init responses on all nodes
+- [ ] System ready, need to test
+- [ ] New USB selector node
+
+## 4. Actuators
+
+- **Can control the majority of movement devices from scheduler.**
+
+#### TODO
+- [ ] Test and complete dispatcher
+- [ ] Arduino others
+    - [ ] Servos (set_pos)
+    - [ ] Continuous servos (set_pos, set_approx_speed?)
+    - [ ] DC motors (set_pwm, on_off=set_pwm255)
+    - [ ] DC motors w/ encoder (set_speed, enable_pid)
+- [ ] Connect AX12
+
+## 5. Better obstacle detection V1
+
+- **All belt sensors connected**
+- **belt_interpreter renamed to object_classifier and takes LiDAR objects in.**
+- **LiDAR connected and obstacles going to collisions**
+
+#### TODO
+- [ ] Dynamic objects support on collisions and pathfinder
+- [ ] Develop enemy_tracker
+    - [ ] Estimates enemy speed!
+    - [ ] Connect to collisions, dynamic objects support
+- [ ] LiDAR connection
+    - [ ] lidar_objects tests and setup
+    - [ ] Collisions connection (unknown_points)
+
+## 6. Better AI : Team management
+
+- **Scheduler automagically adapts if the team is GREEN or ORANGE (no position symmetry).**
+    - **Or map can return an object according to the team ? (=> scheduler not changed)**
+- **a/scripts needed?**
+
+#### TODO
+- [ ] ai/scheduler (or memory/map ?) can seamlessly handle GREEN or ORANGE teams
+    - [ ] Supports conditions
+    - [ ] Supports task pauses and resumes
+- [ ] New enemy_watcher node, watches for enemy actions based on its position => disables ai/scheduler actions
+- [ ] ai/scheduler or new node score_counter sends score to HMI
+
+
+## 7. Better navigation V1
+
+- **Navigator accepts waypoints, PWMs, collisions-or-not-collisions, XYA, XY.**
+- **Goes slower when a far-off collision is detected**
+- **When stopped, waits for 3 seconds hoping for a clear path (continues if clear; if not, re-plan and retry until there's no way).**
+
+#### TODO
+- [ ] Navigator accepts different movement modes (waypoints, PWMs, XYA, XY; collisions)
+- [ ] ROS location sent to ard_asserv
+- [ ] Better collision management in navigator 
+    - [ ] goes slower when a dangerous collision is fired
+    - [ ] retries before aborting when stopped…
+
+
+## 8. Better localization
+
+- **IMU data coming in**
+- **Particle filter on LiDAR**
+- **Kalman filter on localizer (IMU, LiDAR, Odom)**
+- **Basic displacement resolver methods**
+
+#### TODO
+- [ ] Particle filter on LiDAR data => position estimation from LiDAR
+- [ ] IMU connected and filtered data coming in
+- [ ] Kalman filter between LiDAR particle filter, odom, IMU.
+- [ ] Basic displacement
+    - [ ] Navigator can crash into a wall for displacement
+    - [ ] Localizer can correct its position when the robot goes against a wall
+
+## 9. Better navigation V2
+
+- **When blocked, can go backwards if needed (for a re-plan or for staying away from the enemy).**
+
+#### TODO
+- [ ] IMU detects falls, stops scheduler
+- [ ] Navigator can go backwards if pathfinder needs it 
+    - [ ] After a collision
+    - [ ] In regular navigation
+- [ ] Scheduler can choose G0 or G1 navigation speed
+- [ ] Automatic approach waypoint support
+- [ ] Navigator can follow or go to a dynamic object (data coming from sensors, not map)
+
+## 10. Better vision
+
+- **Pico Flexx connected, using z layers for detecting obstacles.**
+- **RGB Camera support**
+- **Cube finder uses LiDAR and Pico data to find cubes and update their position.**
+
+#### TODO
+- [ ] LiDAR displacement from a corner
+- [ ] Cube_finder development with LiDAR and Pico Flexx
+- [ ] ccp_finder development with RGB camera
