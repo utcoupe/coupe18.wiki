@@ -14,7 +14,7 @@ This page enumerates the main tasks the team needs to develop in order to have a
 #### TODO
 - [x] Refactor collisions
     - [x] Navigator manually activates collision
-    - [ ] Scheduler can choose collision activation
+    - [x] Scheduler can choose collision activation
 - [x] Bug asserv (double commands)
 
 ## 3. Game management
