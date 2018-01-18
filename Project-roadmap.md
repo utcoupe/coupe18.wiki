@@ -12,7 +12,7 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - **Stops and waits for the path to be clear. 5 seconds stopped => cancel navigation.**
 
 #### TODO
-- [ ] Refactor collisions
+- [x] Refactor collisions
     - [x] Navigator manually activates collision
     - [ ] Scheduler can choose collision activation
 - [x] Bug asserv (double commands)
