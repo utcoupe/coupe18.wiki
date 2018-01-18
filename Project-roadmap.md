@@ -104,7 +104,7 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - **When blocked, can go backwards if needed (for a re-plan or for staying away from the enemy).**
 
 #### TODO
-- [ ] IMU detects falls, stops scheduler
+- [ ] IMU detects falls, sends system HALT
 - [ ] Navigator can go backwards if pathfinder needs it 
     - [ ] After a collision
     - [ ] In regular navigation
