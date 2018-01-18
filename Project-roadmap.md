@@ -6,12 +6,19 @@ This page enumerates the main tasks the team needs to develop in order to have a
 
 - **Can go from point A to point B by following a path with several waypoints.**
 
-## 2. Collisions stack
+#### DONE!~
+- [x] Connect coupe17 asserv to ROS (set_pos, tf position, goto...)
+- [x] Basic navigator
+    - [x] Accepts action goals
+    - [x] Gets path from pathfinder (static obstacles)
+- [x] Handles goal reached or not.
+
+## ~~2. Collisions stack~~
 
 - **Listens to one belt sensor and stops when there is a collision.**
 - **Stops and waits for the path to be clear. 5 seconds stopped => cancel navigation.**
 
-#### TODO
+#### DONE!~
 - [x] Refactor collisions
     - [x] Navigator manually activates collision
     - [x] Scheduler can choose collision activation
