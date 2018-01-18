@@ -40,7 +40,7 @@ This page enumerates the main tasks the team needs to develop in order to have a
     - [ ] DC motors w/ encoder (set_speed, enable_pid)
 - [ ] Connect AX12
 
-## 5. Better obstacle detection V1
+## 5. Better obstacle detection
 
 - **All belt sensors connected**
 - **belt_interpreter (inflates belt points to rects) splitted to create an additional node, object_classifier (takes belt rects and lidar objects, classifies them with outside/map/inside flags).**
