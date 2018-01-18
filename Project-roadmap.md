@@ -31,8 +31,8 @@ This page enumerates the main tasks the team needs to develop in order to have a
 
 #### TODO
 - [ ] Implement init responses on all nodes
-- [ ] System ready, need to test
 - [ ] New USB selector node
+- [ ] Validate tests
 
 ## 4. Actuators
 
