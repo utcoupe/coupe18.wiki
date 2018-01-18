@@ -43,11 +43,12 @@ This page enumerates the main tasks the team needs to develop in order to have a
 ## 5. Better obstacle detection V1
 
 - **All belt sensors connected**
-- **belt_interpreter renamed to object_classifier and takes LiDAR objects in.**
+- **belt_interpreter (inflates belt points to rects) splitted to create an additional node, object_classifier (takes belt rects and lidar objects, classifies them with outside/map/inside flags).**
 - **LiDAR connected and obstacles going to collisions**
 
 #### TODO
 - [ ] Dynamic objects support on collisions and pathfinder
+- [ ] Independent object_classifier node.
 - [ ] Develop enemy_tracker
     - [ ] Estimates enemy speed!
     - [ ] Connect to collisions, dynamic objects support
