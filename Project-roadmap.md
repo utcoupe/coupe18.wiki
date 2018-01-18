@@ -102,6 +102,7 @@ This page enumerates the main tasks the team needs to develop in order to have a
 ## 9. Better navigation V2
 
 - **When blocked, can go backwards if needed (for a re-plan or for staying away from the enemy).**
+- **Scheduler can specify a goto referencing a robot's sub frame (e.g. the robot's gripper)**
 
 #### TODO
 - [ ] IMU detects falls, sends system HALT
@@ -111,6 +112,7 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - [ ] Scheduler can choose G0 or G1 navigation speed
 - [ ] Automatic approach waypoint support
 - [ ] Navigator can follow or go to a dynamic object (data coming from sensors, not map)
+- [ ] Navigator can accept different frame_ids for goals (e.g. scheduler tells to go to pos (2.8, 1.2, 3.14) with frame_id /robot_grripper_1 => the gripper will be at that pos, not the robot's center)
 
 ## 10. Better vision
 
