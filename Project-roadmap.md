@@ -30,7 +30,7 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - **Stops at the end of the game, all nodes**
 
 #### TODO
-- [ ] Implement init responses on all nodes
+- [x] Implement init responses on all nodes
 - [ ] New USB selector node
 - [ ] Validate tests
 
