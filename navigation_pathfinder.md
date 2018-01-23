@@ -12,16 +12,18 @@ Dans notre cas, le graphe est un tableau de 2 dimensions où une case contient l
 
 Dans un autre tableau de même taille on indique si une case a déjà été visitée et sa distance par rapport au point de départ; celui-ci est donc initialisé avec aucune case visitée.
 
+![Distances from start point](https://github.com/utcoupe/coupe18/raw/wiki/ressources/navigation_pathfinder/img/distance_point_depart.PNG)
+
 L'algorithme en lui-même est composé de 2 partie : on cherche un chemin vers notre cible en notant pour chaque case la distance  déjà parcourue, puis si la position cible est atteinte, on par de la cible et on revient au point de départ en choisissant comme arcs ceux qui mennent à une position ayant une plus faible distance. On obtient alors le plus court chemin entre la position de départ et la position cible.
 
 *1) Le marquage des cases*
 
 Dans une approche simplifiée on considère qu'on a 2 listes de positions, une des positions précédemments vues et une de celles qui viennes d'être visitées. Une étape consiste, pour chaque positions précédentes, à marquer commes vues à l'aide de sa distance toutes ses voisines valides et non-vues, et à les ajouter dans la liste des positions suivantes. Si on tombe sur notre position cible alors on quitte et on passe à la deuxième partie.
 
-TODO : image
+![Step find target point](https://github.com/utcoupe/coupe18/raw/wiki/ressources/navigation_pathfinder/img/etape_recherche_arrivee.png)
 
 A chaque fin d'étape, on vide copie la liste des nouvelles positions dans celle des précédentes (préalablement vidée) et on vide celle des suivantes. On augmente de 1 la distance déjà parcourrue. Si on se retrouve avec une liste des positions précédentes vide alors on a exploré tout le graphe et on n'a pas trouvé la position cible. Dans ce cas on quitte.
 
-TODO image
+![No valid path](https://github.com/utcoupe/coupe18/raw/wiki/ressources/navigation_pathfinder/img/pas_de_chemin.png)
 
 *2) La récupération du chemin*
