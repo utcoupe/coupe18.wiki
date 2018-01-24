@@ -59,8 +59,8 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - [ ] Develop enemy_tracker
     - [ ] Estimates enemy speed!
     - [ ] Connect to collisions, dynamic objects support
-- [ ] LiDAR connection
-    - [ ] lidar_objects tests and setup
+- [x] LiDAR connection
+    - [x] lidar_objects tests and setup
     - [ ] Collisions connection (unknown_points)
 
 ## 6. Better AI : Team management
