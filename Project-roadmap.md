@@ -87,6 +87,7 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - **Navigator accepts waypoints, PWMs, collisions-or-not-collisions, XYA, XY.**
 - **Goes slower when a far-off collision is detected**
 - **When stopped, waits for 3 seconds hoping for a clear path (continues if clear; if not, re-plan and retry until there's no way).**
+- **Scheduler can specify a goto referencing a robot's sub frame (e.g. the robot's gripper)**
 
 #### TODO
 - [ ] Navigator accepts different movement modes (waypoints, PWMs, XYA, XY; collisions)
@@ -94,6 +95,7 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - [ ] Better collision management in navigator 
     - [ ] goes slower when a dangerous collision is fired
     - [ ] retries before aborting when stopped…
+- [ ] Navigator can accept different frame_ids for goals (e.g. scheduler tells to go to pos (2.8, 1.2, 3.14) with frame_id /robot_grripper_1 => the gripper will be at that pos, not the robot's center)
 
 
 ## 8. Better localization
@@ -114,7 +116,7 @@ This page enumerates the main tasks the team needs to develop in order to have a
 ## 9. Better navigation V2
 
 - **When blocked, can go backwards if needed (for a re-plan or for staying away from the enemy).**
-- **Scheduler can specify a goto referencing a robot's sub frame (e.g. the robot's gripper)**
+- Advanced navigation speeds and modes.
 
 #### TODO
 - [ ] IMU detects falls, sends system HALT
@@ -124,7 +126,6 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - [ ] Scheduler can choose G0 or G1 navigation speed
 - [ ] Automatic approach waypoint support
 - [ ] Navigator can follow or go to a dynamic object (data coming from sensors, not map)
-- [ ] Navigator can accept different frame_ids for goals (e.g. scheduler tells to go to pos (2.8, 1.2, 3.14) with frame_id /robot_grripper_1 => the gripper will be at that pos, not the robot's center)
 
 ## 10. Better vision
 
