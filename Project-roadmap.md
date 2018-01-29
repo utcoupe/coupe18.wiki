@@ -46,8 +46,8 @@ This page enumerates the main tasks the team needs to develop in order to have a
     - [x] DC motors (set_pwm, on_off=set_pwm255)
     - [ ] DC motors w/ encoder (set_speed, enable_pid)
 - [ ] Connect AX12
-    - [ ] Simple angle control
-    - [ ] Continuous rotation
+    - [x] Simple angle control
+    - [x] Continuous rotation
     - [ ] Dynamic reconfigure and params
 
 ## 5. Better obstacle detection
