@@ -115,7 +115,7 @@ This page enumerates the main tasks the team needs to develop in order to have a
 
 ## 9. Better navigation V2
 
-- **When blocked, can go backwards if needed (for a re-plan or for staying away from the enemy).**
+- **Navigation backwards mode : when blocked or to gain speed (for a re-plan, for staying away from the enemy or for getting to the goal faster).**
 - Advanced navigation speeds and modes.
 
 #### TODO
