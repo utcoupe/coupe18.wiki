@@ -42,14 +42,12 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - [ ] Test and complete dispatcher
 - [ ] Arduino others
     - [x] Servos (set_pos)
-    - [ ] Continuous servos (set_pos, set_approx_speed?)
     - [x] DC motors (set_pwm, on_off=set_pwm255)
     - [ ] DC motors w/ encoder (set_speed, enable_pid)
 - [ ] Connect AX12
     - [x] Simple angle control
     - [x] Continuous rotation
-    - [x] Service to set registers
-    - [ ] Tests
+    - [ ] Dynamic reconfigure and params
 
 ## 5. Better obstacle detection
 
@@ -64,8 +62,9 @@ This page enumerates the main tasks the team needs to develop in order to have a
     - [ ] Connect to collisions, dynamic objects support
 - [x] LiDAR connection
     - [x] lidar_objects tests and setup
-    - [ ] Collisions connection (unknown_points)
-- [x] Dynamic objects support on collisions 
+    - [x] Collisions connection
+- [ ] Independent object_classifier node, superior nodes integration.
+- [x] Dynamic objects support on collisions
 - [ ] Pathfinder and collisions connected to belt, lidar and map obstacles
 
 ## 6. Better AI : Team management
