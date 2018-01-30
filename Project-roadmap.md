@@ -48,7 +48,8 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - [ ] Connect AX12
     - [x] Simple angle control
     - [x] Continuous rotation
-    - [ ] Services to get and set registers
+    - [x] Service to set registers
+    - [ ] Tests
 
 ## 5. Better obstacle detection
 
