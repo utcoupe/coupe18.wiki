@@ -1,1 +1,1 @@
-Wiki UTCoupe 2018, Université de Technologie de Compiègne.
+Wiki UTCoupe 2018, Université de Technologie de Compiègne, France.
