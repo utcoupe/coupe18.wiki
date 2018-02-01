@@ -47,7 +47,8 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - [ ] Connect AX12
     - [x] Simple angle control
     - [x] Continuous rotation
-    - [ ] Dynamic reconfigure and params
+    - [x] Service to set registers
+    - [ ] Tests
 
 ## 5. Better obstacle detection
 
@@ -56,7 +57,6 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - **LiDAR connected and obstacles going to collisions**
 
 #### TODO
-- [ ] Independent object_classifier node.
 - [ ] Develop enemy_tracker
     - [ ] Estimates enemy speed!
     - [ ] Connect to collisions, dynamic objects support
@@ -74,12 +74,13 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - **ai/scripts if needed, ai/scheduler supporting loops (while + for)**
 
 #### TODO
-- [ ] ai/scheduler (or memory/map ?) can seamlessly handle GREEN or ORANGE teams
+- [x] memory/map can seamlessly handle `green` or `orange` teams
+- [x] ai/scheduler can have team-specific actions
     - [ ] Supports conditions
     - [ ] Supports task pauses and resumes
 - [ ] New enemy_watcher node, watches for enemy actions based on its position => disables ai/scheduler actions
 - [ ] ai/scheduler supports loops (while + for)
-- [ ] ai/scheduler or new node score_counter sends score to HMI
+- [ ] ai/scheduler or memory/map or new node score_counter sends score to HMI
 
 
 ## 7. Better navigation V1
