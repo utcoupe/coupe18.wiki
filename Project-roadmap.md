@@ -69,18 +69,18 @@ This page enumerates the main tasks the team needs to develop in order to have a
 
 ## 6. Better AI : Team management
 
-- **Scheduler automagically adapts if the team is GREEN or ORANGE (no position symmetry).**
-    - **Or map can return an object according to the team ? (=> scheduler not changed)**
+- **AI automagically adapts if the team is GREEN or ORANGE.**
 - **ai/scripts if needed, ai/scheduler supporting loops (while + for)**
+- **Game score is estimated and displayed on the HMI screen.**
 
 #### TODO
 - [x] memory/map can seamlessly handle `green` or `orange` teams
 - [x] ai/scheduler can have team-specific actions
     - [ ] Supports conditions
     - [ ] Supports task pauses and resumes
+    - [ ] Supports loops (while + for)
 - [ ] New enemy_watcher node, watches for enemy actions based on its position => disables ai/scheduler actions
-- [ ] ai/scheduler supports loops (while + for)
-- [ ] ai/scheduler or memory/map or new node score_counter sends score to HMI
+- [x] ai/scheduler continuously sends score to HMI
 
 
 ## 7. Better navigation V1
