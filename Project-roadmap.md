@@ -30,8 +30,9 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - **Stops at the end of the game, all nodes**
 
 #### TODO
-- [x] Implement init responses on all nodes
-- [ ] New USB selector node
+- [x] Functional HMI and init workflow
+    - [x] Implement init responses on all nodes
+- [x] New USB selector node
 - [ ] Validate tests
 
 ## 4. Actuators
