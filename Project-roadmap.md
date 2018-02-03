@@ -40,11 +40,11 @@ This page enumerates the main tasks the team needs to develop in order to have a
 
 #### TODO
 - [ ] Test and complete dispatcher
-- [ ] Arduino others
+- [x] Connect arduino/others
     - [x] Servos (set_pos)
     - [x] DC motors (set_pwm, on_off=set_pwm255)
     - [ ] DC motors w/ encoder (set_speed, enable_pid)
-- [ ] Connect AX12
+- [ ] Connect drivers/AX12
     - [x] Simple angle control
     - [x] Continuous rotation
     - [x] Service to set registers
