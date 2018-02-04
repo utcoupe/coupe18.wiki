@@ -79,6 +79,7 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - [x] ai/scheduler can have team-specific actions
     - [x] Supports loops (while + for)
     - [ ] Supports conditions
+    - [ ] Supports simultaneous tasks
     - [ ] Supports task pauses and resumes
 - [ ] New enemy_watcher node, watches for enemy actions based on its position => disables ai/scheduler actions
 - [x] ai/scheduler continuously sends score to HMI
