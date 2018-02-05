@@ -34,6 +34,7 @@ This page enumerates the main tasks the team needs to develop in order to have a
     - [x] Implement init responses on all nodes
 - [x] New USB selector node
 - [ ] Validate tests
+- [ ] PID perfectly tuned!
 
 ## 4. Actuators
 
