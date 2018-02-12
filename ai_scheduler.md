@@ -71,21 +71,3 @@ class RequestTypes(object):
 
 # Structure et fonctionnement internes
 Comment que c'est codé tout ça pour que ça marche ?
-
-
-DEPRECATED BELOWWWW, TOBETRASHED
-# Relations externes
-## Dépendances
-Aucune dépendance extérieure autres que les paquets référencés dans la partie communication.
-
-## Communication
-### Serveurs :
-//TODO A définir : doit pouvoir être mis dans des états globaux de match : initialisation, calibration, armement, en jeu, fin de jeu.
-
-### Client de :
-- `/navigation/navigator/goto` : envoie des requêtes de mouvement de la base roulante lorsqu'une action nécessite un déplacement.
-- `/movement/actuators/act` : envoie des requêtes de mise en position d'actionneurs pour exécuter des actions.
-- `/memory/map/check` : le scheduler peut demander à la map si certaines conditions sont remplies avant d'exécuter une action (réservoir de balles pas encore plein, position du robot à un certain endroit...)
-
-# Structure interne
-Le noeud a un structure entièrement récursive : 
