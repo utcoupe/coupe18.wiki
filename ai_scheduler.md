@@ -23,8 +23,11 @@ Le noeud ne demande aucune dépendance particulière, à part `rospy` (librairie
 Il y a deux grands éléments à configurer pour faire fonctionner le scheduler : un dictionnaire situé dans le fichier `ai_scheduler/src/scheduler_communication.py` donnant les classes de messages/services/actions ROS permettant la création de clients de communication ; ainsi que les fichiers `1_strategies.xml`, `2_actions.xml`, `3_orders.xml` situés dans `memory_definitions/def/robots/<nom_du_robot>/ai/*.xml`
 
 ### Création des stratégies, actions et ordres du robot (fichiers XML)
-La structure pour donner l'arbre des possibles au robot repose sur trois principaux concepts :
-- Les stratégies, les actions et les ordres.
+La structure pour donner l'arbre des possibles au robot repose sur 4 principaux concepts :
+- **Les ordres**, ou `order`, définis dans le fichier `3_ordres.xml` : Ils sont la base du scheduler. Ce sont les messages à proprement parler qui seront envoyés vers les noeuds qui tiennent les serveurs de communication.  
+- **Les actions**, ou `action`, définies dans le fichier `2_actions.xml` : Ce sont des listes d'`order` ou d'autres `action` existantes. Elles permettent de définir des suites d'ordres indépendantes des stratégies possibles à adopter. Par exemple, une action `go_fire_balls` peut-être utilisée dans plusieurs stratégies différentes ; il vaut mieux donc dfinir cette suite dans une action plutôt que dans la stratégie, car elle sera utilisable dans toutes les stratégies sans copier-coller.
+- **Les listes d'actions**, ou `actionlist`, pouvant être mises dans des `action` ou `strategy` : listes d'actions et d'ordres. C'est ici que l'on peut définir les conditions, ordres et nombre d'exécutions des actions/ordres descendantes. C'est cet outil, qui regroupe les actions/ordres en une liste, qui permettent de construire les interdépendances des éléments dans l'arbre des possibles.
+- **Les stratégies**, définies dans le fichier `1_strategies.xml` : permettent de définir plusieurs arbres pour un même robot : ainsi, au démarrage du robot juste avant un match, on peut choisir laquelle appliquer en fonction de l'équipe qui joue contre nous ! Peut aussi juste servie pour faire des séries d'actions pour des tests. Les stratégies sont composées d'`actionlist`, `actionref` ou `orderref`s.
 
 
 ### Renseignement des topics et classes de messages au scheduler
