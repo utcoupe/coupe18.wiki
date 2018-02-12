@@ -4,7 +4,14 @@ Le scheduler est le coeur de l'Intelligence Artificielle du robot. Il est charg�
 L'idée est donc de créer "l'arbre des possibles" d'un match dans le fichier de définition pour un robot précis, en précisant quelles actions sont dépendantes d'autrs pour s'exécuter etc.
 
 #### Auteurs et versions
-- v1.0 (A17) : Pierre Laclau, Alexandre Milesi pour le parsing des paramètres d'ordre.
+- **v0.1 (début A17) : Pierre Laclau.**
+    - Structure générale de parsing et décision
+    - Gestion de modes et ordres d'exécution pour les listes
+    - Support de requêtes pour des services uniquement
+- **v1.0 (fin A17) : Pierre Laclau, Alexandre Milesi pour le parsing des paramètres d'ordre.**
+    - Support de requêtes pour les topics et actions (mode bloquant)
+    - Support de boucles for ou while dans les actionlist
+    
 
 # Installation
 Le noeud ne demande aucune dépendance particulière, à part `rospy` (librairie ROS pour python) et l'existence des noeuds auxquels les ordres inscrits sont envoyés.
@@ -36,19 +43,18 @@ import ai_game_status.srv
 import ai_scheduler.msg
 
 class RequestTypes(object):
-    PUB_MSG = 0 # Publish a message on the specified topic. Uses the provided XML parameters when sending.
-    SUB_MSG = 1 # Wait for a message to be published at the specified topic name. No parameters check (TODO needed ?).
-    SERVICE = 2 # Sends a service request to the specified destination (with params).
-    ACTION  = 3 # Sends a blocking action request to the specified destination (with params).
-    # Note : SERVICE and ACTION requests need a 'ai_scheduler/TaskResult' or 'bool success' in the response message.
+    PUB_MSG = 0 # Publish a message on the specified topic.
+    SUB_MSG = 1 # Wait for a message to be published at the specified topic name.
+    SERVICE = 2 # Sends a service request to the specified destination.
+    ACTION  = 3 # Sends a blocking action request to the specified destination.
 
     SERVERS = None
 
     @staticmethod
     def init():
         RequestTypes.SERVERS = {
-            "/ai/scheduler/score":               (RequestTypes.PUB_MSG, ai_scheduler.msg.AIScore),
-            "/ai/game_status/set_status":        (RequestTypes.SERVICE, ai_game_status.srv.SetStatus),
+            "/ai/scheduler/score":        (RequestTypes.PUB_MSG, ai_scheduler.msg.AIScore),
+            "/ai/game_status/set_status": (RequestTypes.SERVICE, ai_game_status.srv.SetStatus),
         }
     ...
 ```
@@ -58,7 +64,7 @@ class RequestTypes(object):
 # Communication
 
 # Structure et fonctionnement internes
-Comment que c'est codé tout ça pour que ça fonctionne ?
+Comment que c'est codé tout ça pour que ça marche ?
 
 
 DEPRECATED BELOWWWW, TOBETRASHED
