@@ -4,13 +4,16 @@ Le scheduler est le coeur de l'Intelligence Artificielle du robot. Il est charg�
 L'idée est donc de créer "l'arbre des possibles" d'un match dans le fichier de définition pour un robot précis, en précisant quelles actions sont dépendantes d'autrs pour s'exécuter etc.
 
 #### Auteurs et versions
-- **v0.1 (début A17) : Pierre Laclau.**
+- **v0.1 (A17) : @MadeInPierre**
     - Structure générale de parsing et décision
     - Gestion de modes et ordres d'exécution pour les listes
     - Support de requêtes pour des services uniquement
-- **v1.0 (fin A17) : Pierre Laclau, Alexandre Milesi pour le parsing des paramètres d'ordre.**
+- **v0.2 (A17) : @Milesial**
+    - Support de paramètres d'envoi pour les ordres (service, action, envoi sur topic).
+- **v1.0 (fin A17) : @MadeInPierre**
     - Support de requêtes pour les topics et actions (mode bloquant)
     - Support de boucles for ou while dans les actionlist
+    - Démarrage de la stratégie sur message de la HMI
     
 
 # Installation
