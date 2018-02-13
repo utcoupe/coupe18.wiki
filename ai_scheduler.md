@@ -20,7 +20,7 @@ Therefore, the idea is to define a "possibilities tree" of a match in the XML fi
 The node doesn't require any particular dependency, aside from `rospy` (ROS python library for communication) and the existence of the nodes where requests are sent to.
 
 # Configuration
-Two main elements need to be configured in order to have a working strategy : a python dictionary located inside `ai_scheduler/src/scheduler_communication.py`, which gives the proper ROS classes to the scheduler corresponding to the given server destination name; as well as the files `1_strategies.xml`, `2_actions.xml` and `3_orders.xml` located at `memory_definitions/def/robots/<nom_du_robot>/ai/*.xml`
+Two main elements need to be configured in order to have a working strategy : a python dictionary located inside `ai_scheduler/src/scheduler_communication.py`, which gives the proper ROS classes to the scheduler corresponding to the given server destination name; as well as the files `1_strategies.xml`, `2_actions.xml` and `3_orders.xml` located at `memory_definitions/def/robots/<robot_name>/ai/*.xml`
 
 ### Creating the robot's strategies, actions and orders (XML files)
 The structure the scheduler follows for managing the actions tree relies on 4 main concepts:
@@ -106,20 +106,21 @@ The call of an action works the same as the order reference, replacing `orderref
 In order to parse correctly all wanted type, one has to add a parser class, child of the `Param` class, for each type of parameter. Check out `ai_params.py` for more details.
 
 
-### Renseignement des topics et classes de messages au scheduler
-Toutes les destinations d'ordres mises dans les fichiers XML doivent être isncrites dans le dictionnaire de `ai_scheduler/src/scheduler_communication.py`. Il permet ainsi à ai/scheduler d'envoyer les requêtes au système ROS (les fichiers XML ne donnant pas assez d'informations pour créer des clients de topics/services/actions). Lorsqu'il faut créer une nouvelle destination de requêtes, il suffit d'y ajouter une clé/valeur selon les règles suivantes :
-- Le nom du subscriber de topic ou serveur d'action/service, à renseigner en tant que clé du dictionnaire.
-- La valeur à y assigner est un tuple à 2 valeurs (3 dans le cas d'un serveur d'action), comportant :
-    - Le type de serveur en question en première position. Le scheduler supporte les types de requêtes suivants :
-        - `RequestTypes.PUB_MSG` : avec cette valeur inscrite, le scheduler prend la clé comme un nom de topic. A l'exécution d'un ordre ayant ce type de requête, le scheduler publie un message sur ce topic avec les paramètres donnés en XML.
-        - `RequestTypes.SUB_MSG` : la destination fournie en clé est vue comme un nom de topic. Le scheduler attend qu'un message (ayant des paramètres quelconques pour l'instant, **TODO** besoin de plus ?) soit publié sur le topic par un noeud externe avant de considérer l'ordre à exécuter réussi.
-        - `RequestTypes.SERVICE` : Le scheduler envoie une requête de service à la destination fournie en clé avec les paramètres donnés en XML. Afin que le scheduler puisse comprendre la réponse du service (et savoir si l'exécution a réussi), celui-ci doit avoir un `bool success` ou `ai_scheduler/TaskResult result` dans la réponse.
-        - `RequestTypes.ACTION` : Le scheduler envoie une requête d'action *bloquante* (**TODO** pour l'instant) avec les paramètres inscrits dans le XML. un `bool success` ou `ai_scheduler/TaskResult result` doit exister dans la réponse.
-    - La classe Python du message à envoyer à la destination. Ajouter un `import mon_paquet.msg (ou .srv)` en début de fichier, puis compléter le tuple :
-        - Pour un topic ou service, donner la classe du message principal (e.g. `drivers_ard_hmi.msg.ROSEvent` ou `drivers_ard_asserv.srv.SetPos`)
-        - Pour une action, donner en second élément du tuple la classe principale d'action (e.g. `movement_actuators.msg.dispatchAction`) et en troisième la classe du Goal (e.g. `movement_actuators.msg.dispatchGoal`).
+### Giving the scheduler the ability to speak
+All server destinations written in the Orders' XML definitions **must** be be added in the python dictionary in `ai_scheduler/src/scheduler_communication.py`. This lets ai/scheduler send the Order requests to the ROS nodes, and know what each destination represent (a topic where subscribers are waiting, a topic where messages are being published, a service server or an action server), as the XML files can't provide the python classes that describe the ROS messages to be sent. When a new destination is created, you just have to add a dictionary entry according to the following rules:
+- The server name is the dictionary key. This is the `dest` attribute you declared while declaring the asociated order.
+- The value is a 2-value (3 in the case of action) tuple :
+    - The server type in first position. The scheduler supports the following types of requests:
+        - `RequestTypes.PUB_MSG` : the key is seen as a topic name. When the corresponding Order is executed, ai/scheduler publishes a message on the topic with the provided message parameters givent in the XML file.
+        - `RequestTypes.SUB_MSG` : the key is seen as a topic name. The scheduler waits for a message to be published on that topic by an external node before considering the Order executed successfully.
+        - `RequestTypes.SERVICE` : ai/scheduler sends a service request the the destination name, with the message parameters included in the XML definitions. The response message **must** have a `ai_scheduler/TaskResult` or `bool success` in it in order for the scheduler to know if the execution was successfully executed by the messge server.
+        - `RequestTypes.ACTION` : a/scheduler sends a **blocking** (**TODO** for now) action request to the associated destination, with the XML parameters. a `bool success` or `ai_scheduler/TaskResult result` must exist in the response message.
+    - You must then provide the Python class corresponding to the topic/service/action destination message. Simply add `import my_package.msg (or .srv)` in the file header zone, and then add in the tuple:
+        - For a topic or service, provide the main message class (e.g. `drivers_ard_hmi.msg.ROSEvent` or `drivers_ard_asserv.srv.SetPos`)
+        - For an action, provide the main action class in the second tuple position (e.g. `movement_actuators.msg.dispatchAction`) and the Goal class after that (e.g. `movement_actuators.msg.dispatchGoal`).
 
-A titre d'exemple, la classe `RequestTypes` du fichier `scheduler_communication.py` doit donc avoir une structure de la forme :
+##### Example
+The `RequestTypes` class in `scheduler_communication.py` must then have the following structure:
 ```python
 import ai_game_status.srv
 import ai_scheduler.msg
@@ -141,9 +142,9 @@ class RequestTypes(object):
     ...
 ```
 
-# Démarrage et exécution
+# Running the package
 
 # Communication
 
-# Structure et fonctionnement internes
-Comment que c'est codé tout ça pour que ça marche ?
+# How it Works
+Just how does all that beautiful stuff work ?
