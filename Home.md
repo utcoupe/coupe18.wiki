@@ -17,6 +17,7 @@
     - [`rviz`](wiki/feedback_rviz) : outil ROS de visualization de données. Permet de visuellement voir tout ce que voit et fait le robot en interne, pour comparer son comportement à ce qu'il fait en réel.
     - [`simulator?`](wiki/feedback_simulator) : permet de faire tourner le système ROS sans robot physique. Simule des entrées de capteurs en comparant la position du robot à la carte connue en interne.
 - **ai**
+    - [`game_status`](wiki/ai_game_status) : nœud responsable de donner l'état global du système aux autres noeuds. Diffuse un démarrage ou arrêt global du système suite à des événements dans les noeuds.
     - [`scheduler`](wiki/ai_scheduler) : nœud qui décide des ordres à effectuer. Possède un arbre des actions possibles avec des liens de dépendance et prend des décisions dynamiquement en fonction des résultats donnés par les nœuds d'actions.
     - [`scripts`](wiki/ai_scripts) : nœud auxiliaire à `ai/scheduler`, permettant d'exécuter des enchainements d'actions qui ne seraient pas réalisables avec un simple arbre dans `scheduler`.
     - [`timer`](wiki/ai_timer) : nœud publiant le temps écoulé et restant du match. Publie un message d'avertissement à la fin du match pour enclencher un arrêt total.
