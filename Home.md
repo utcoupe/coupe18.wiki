@@ -1,21 +1,21 @@
-# Architecture générale
+# General architecture
 - Installation
-- Schéma d'architecture (dégueulasse oui, j'accepte tout don de schéma venant d'une âme charitable ^^')
+- Main ROS message interactions *(dégueulasse oui, j'accepte tout don de schéma venant d'une âme charitable ^^')*
 [[https://github.com/utcoupe/coupe18/blob/master/doc/software_architecture/simple_links.png|alt=simple_architecture_links]]
-- Processus de démarrage, mise en jeu et arrêt du système :
+- Strategy launch procedure and game ending:
  [[https://github.com/utcoupe/coupe18/blob/master/doc/software_architecture/system_init_workflow.jpg|alt=system_init_workflow]]
 
-# Documentation technique
-### Architecture Arduinos
-- [`asserv`](wiki/arduino_asserv) : gère les moteurs d'asservissement et capteurs d'odométrie pour exécuter des requêtes d'exécution de trajectoires venant de ROS.
-- [`others`](wiki/arduino_others) : gère des requêtes de mouvement venant de ROS pour actionner des servos, moteurs DC, etc. Remonte aussi les données venant des capteurs de la ceinture.
-- [`hmi`](wiki/arduino_hmi) : gère un écran et boutons de sélection pour permettre à l'opérateur de sélectionner la stratégie à appliquer et couleur d'équipe avant le début du match.
+# Technical documentation
+### Arduinos
+- [`asserv`](wiki/arduino_asserv) : a dedicated arduino in the robot manages the wheels' trajectory and movement; also connected to the odometry system. Connected to ROS with the `drivers_ard_asserv` wrapper node.
+- [`others`](wiki/arduino_others) : manages all movement requests for servos, PWM devices and motors, and publishes all arduino-connected sensors (e.g. belt sensors, color sensor) directly to a ROS topic using rosserial.
+- [`hmi`](wiki/arduino_hmi) : used to display a selection interface on a mini-oled screen with selection buttons for selecting the robot strategy and team before the game starts. Also displays the estimated AI score.
 
-### Architecture ROS
+### ROS Nodes
 - **feedback**
-    - [`webclient`](wiki/feedback_webclient) : serveur web offrant une interface web permettant de contrôler tous les éléments du robot (lancer une simulation, envoyer manuellement des données à un nœud ROS, simuler la jack...). Offre des fonctionnalités de visualisation.
-    - [`rviz`](wiki/feedback_rviz) : outil ROS de visualization de données. Permet de visuellement voir tout ce que voit et fait le robot en interne, pour comparer son comportement à ce qu'il fait en réel.
-    - [`simulator?`](wiki/feedback_simulator) : permet de faire tourner le système ROS sans robot physique. Simule des entrées de capteurs en comparant la position du robot à la carte connue en interne.
+    - [`webclient`](wiki/feedback_webclient) : web server that provides an easy way to manually publish on topics or send service/action requests, diagnose topic data and visualize many of the important nodes' elements.
+    - [`rviz`](wiki/feedback_rviz) : we regularly use RViz, a well-known ROS tool that lets us visualize and debug our system with a real-time or simulated 3D render of the map, robots and virtual elements (collisions zones, waypoints, trajectories...).
+    - [`sensors_simulator`](wiki/feedback_sensors_simulator) : simulates sensor data when the system is executed in simulation mode. Can also provide fake laser scans for `processing/particle_filter`.
 - **ai**
     - [`game_status`](wiki/ai_game_status) : nœud responsable de donner l'état global du système aux autres noeuds. Diffuse un démarrage ou arrêt global du système suite à des événements dans les noeuds.
     - [`scheduler`](wiki/ai_scheduler) : nœud qui décide des ordres à effectuer. Possède un arbre des actions possibles avec des liens de dépendance et prend des décisions dynamiquement en fonction des résultats donnés par les nœuds d'actions.
@@ -48,3 +48,5 @@
     - [`ard_asserv`](wiki/drivers_ard_asserv) : se connecte à l'arduino gérant l'asservissement et envoie les requêtes d'action de `navigation/navigator`. Retourne le statut de l'asserv et les données d'odométrie.
     - [`ard_others`](wiki/drivers_ard_others) : se connecte à l'arduino gérant les moteurs et servomoteurs et envoie les requêtes d'action de `movement/actuators`. Retourne les données des capteurs branchés à l'arduino (e.g. ceinture).
     - [`ard_hmi`](wiki/drivers_ard_hmi) : se connecte à l'arduino gérant l'écran de sélection de stratégie/couleur d'équipe et remonte les informations sélectionnées à `ai/scheduler`.
+- **external nodes** (existing packages around the internet used in our system)
+    - [`obstacle_detector`](wiki/ext_obstacle_detector) : listens to the lidar scands published by `urg_node` and simplifies the scan points to segments and circles. The circles are tracked in time and thus published with an instantaneous speed.
