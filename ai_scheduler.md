@@ -109,15 +109,17 @@ In order to parse correctly all wanted type, one has to add a parser class, chil
 ### Giving the scheduler the ability to speak
 All server destinations written in the Orders' XML definitions **must** be be added in the python dictionary in `ai_scheduler/src/scheduler_communication.py`. This lets ai/scheduler send the Order requests to the ROS nodes, and know what each destination represent (a topic where subscribers are waiting, a topic where messages are being published, a service server or an action server), as the XML files can't provide the python classes that describe the ROS messages to be sent. When a new destination is created, you just have to add a dictionary entry according to the following rules:
 - The server name is the dictionary key. This is the `dest` attribute you declared while declaring the asociated order.
-- The value is a 2-value (3 in the case of action) tuple :
-    - The server type in first position. The scheduler supports the following types of requests:
-        - `RequestTypes.PUB_MSG` : the key is seen as a topic name. When the corresponding Order is executed, ai/scheduler publishes a message on the topic with the provided message parameters givent in the XML file.
-        - `RequestTypes.SUB_MSG` : the key is seen as a topic name. The scheduler waits for a message to be published on that topic by an external node before considering the Order executed successfully.
-        - `RequestTypes.SERVICE` : ai/scheduler sends a service request the the destination name, with the message parameters included in the XML definitions. The response message **must** have a `ai_scheduler/TaskResult` or `bool success` in it in order for the scheduler to know if the execution was successfully executed by the messge server.
-        - `RequestTypes.ACTION` : a/scheduler sends a **blocking** (**TODO** for now) action request to the associated destination, with the XML parameters. a `bool success` or `ai_scheduler/TaskResult result` must exist in the response message.
-    - You must then provide the Python class corresponding to the topic/service/action destination message. Simply add `import my_package.msg (or .srv)` in the file header zone, and then add in the tuple:
-        - For a topic or service, provide the main message class (e.g. `drivers_ard_hmi.msg.ROSEvent` or `drivers_ard_asserv.srv.SetPos`)
-        - For an action, provide the main action class in the second tuple position (e.g. `movement_actuators.msg.dispatchAction`) and the Goal class after that (e.g. `movement_actuators.msg.dispatchGoal`).
+- The value is a 2-value (3 in the case of action) tuple, with the server type in first position. The scheduler supports the following types of requests:
+
+Server type | Description
+--- | ---
+`RequestTypes.PUB_MSG` | the key is seen as a topic name. When the corresponding Order is executed, ai/scheduler publishes a message on the topic with the provided message parameters givent in the XML file.
+`RequestTypes.SUB_MSG` | the key is seen as a topic name. The scheduler waits for a message to be published on that topic by an external node before considering the Order executed successfully.
+`RequestTypes.SERVICE` | ai/scheduler sends a service request the the destination name, with the message parameters included in the XML definitions. The response message **must** have a `ai_scheduler/TaskResult` or `bool success` in it in order for the scheduler to know if the execution was successfully executed by the messge server.
+`RequestTypes.ACTION` | a/scheduler sends a **blocking** (**TODO** for now) action request to the associated destination, with the XML parameters. a `bool success` or `ai_scheduler/TaskResult result` must exist in the response message.
+- You must then provide the Python class corresponding to the topic/service/action destination message. Simply add `import my_package.msg (or .srv)` in the file header zone, and then add in the tuple:
+    - For a topic or service, provide the main message class (e.g. `drivers_ard_hmi.msg.ROSEvent` or `drivers_ard_asserv.srv.SetPos`)
+    - For an action, provide the main action class in the second tuple position (e.g. `movement_actuators.msg.dispatchAction`) and the Goal class after that (e.g. `movement_actuators.msg.dispatchGoal`).
 
 ##### Example
 The `RequestTypes` class in `scheduler_communication.py` must then have the following structure:
