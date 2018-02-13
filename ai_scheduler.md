@@ -122,7 +122,7 @@ All server destinations written in the Orders' XML definitions **must** be be ad
 ##### Example
 The `RequestTypes` class in `scheduler_communication.py` must then have the following structure:
 ```python
-import ai_game_status.srv
+import ai_timer.srv
 import ai_scheduler.msg
 
 class RequestTypes(object):
@@ -136,8 +136,8 @@ class RequestTypes(object):
     @staticmethod
     def init():
         RequestTypes.SERVERS = {
-            "/ai/scheduler/score":        (RequestTypes.PUB_MSG, ai_scheduler.msg.AIScore),
-            "/ai/game_status/set_status": (RequestTypes.SERVICE, ai_game_status.srv.SetStatus),
+            "/ai/scheduler/score": (RequestTypes.PUB_MSG, ai_scheduler.msg.AIScore),
+            "/ai/timer/start":     (RequestTypes.SERVICE, ai_timer.srv.StartTimer)
         }
     ...
 ```
