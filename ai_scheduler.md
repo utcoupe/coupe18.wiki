@@ -116,7 +116,7 @@ Server type | Description
 `RequestTypes.PUB_MSG` | the key is seen as a topic name. When the corresponding Order is executed, ai/scheduler publishes a message on the topic with the provided message parameters givent in the XML file.
 `RequestTypes.SUB_MSG` | the key is seen as a topic name. The scheduler waits for a message to be published on that topic by an external node before considering the Order executed successfully.
 `RequestTypes.SERVICE` | ai/scheduler sends a service request the the destination name, with the message parameters included in the XML definitions. The response message **must** have a `ai_scheduler/TaskResult` or `bool success` in it in order for the scheduler to know if the execution was successfully executed by the messge server.
-`RequestTypes.ACTION` | a/scheduler sends a **blocking** (**TODO** for now) action request to the associated destination, with the XML parameters. a `bool success` or `ai_scheduler/TaskResult result` must exist in the response message.
+`RequestTypes.ACTION` | ai/scheduler sends a **blocking** (**TODO** for now) action request to the associated destination, with the XML parameters. a `bool success` or `ai_scheduler/TaskResult result` must exist in the response message.
 - You must then provide the Python class corresponding to the topic/service/action destination message. Simply add `import my_package.msg (or .srv)` in the file header zone, and then add in the tuple:
     - For a topic or service, provide the main message class (e.g. `drivers_ard_hmi.msg.ROSEvent` or `drivers_ard_asserv.srv.SetPos`)
     - For an action, provide the main action class in the second tuple position (e.g. `movement_actuators.msg.dispatchAction`) and the Goal class after that (e.g. `movement_actuators.msg.dispatchGoal`).
@@ -145,6 +145,22 @@ class RequestTypes(object):
 ```
 
 # Running the package
+Now let's start the node and watch a strategy being explored : simply start the node by executing:
+```sh
+rosrun ai_scheduler scheduler_node.py
+```
+
+The scheduler will initialize itself by loading the strategies XML file and looking for all the different strategies that have been declared. It then goes in a standby mode, where it regularly publishes the available strategy names to the topic `/feedback/ard_hmi/set_strategies` and `/feedback/ard_hmi/set_teams`, waiting for an HMI answer with the selected strategy and team.
+
+You can now start a strategy with the HMI selection screen and buttons. However, if you do not have the HMI connected on your setup, simply simulate an HMI selection event py publishing:
+
+```sh
+rostopic pub /feedback/ard_hmi/hmi_event drivers_ard_hmi/HMIEvent "event: 1
+chosen_strategy_id: 0
+chosen_team_id: 0" --once
+```
+
+The node will load the 3 XML files (`1_strategies.xml`, `2_actions.xml` and `3_orders.xml`) with the specified team. The strategy will be displayed in the console with a nice color scheme, and the strategy will automatically be followed until all orders are called or a HALT has been set in ai/game_status.
 
 # Communication
 
