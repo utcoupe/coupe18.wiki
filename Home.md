@@ -6,8 +6,11 @@
  [[https://github.com/utcoupe/coupe18/blob/master/doc/software_architecture/system_init_workflow.jpg|alt=system_init_workflow]]
 
 # Technical documentation
+***Note:** wanna create a new wiki page for a node or system component ? Please follow the [[Wiki Guidelines]] when doing so!*
+
+***Note 2:** external nodes (existing packages around the internet used in our system) are marked in italics.*
 ### Arduinos
-- [`asserv`](wiki/arduino_asserv) : a dedicated arduino in the robot manages the wheels' trajectory and movement; also connected to the odometry system. Connected to ROS with the `drivers_ard_asserv` wrapper node.
+- [`asserv`](wiki/arduino_asserv) : a dedicated arduino in the robot manages the wheels' trajectory and movement; also connected to the odometry system. Connected to ROS with the `drivers_ard_asserv` Wiki duidelineswrapper node.
 - [`others`](wiki/arduino_others) : manages all movement requests for servos, PWM devices and motors, and publishes all arduino-connected sensors (e.g. belt sensors, color sensor) directly to a ROS topic using rosserial.
 - [`hmi`](wiki/arduino_hmi) : used to display a selection interface on a mini-oled screen with selection buttons for selecting the robot strategy and team before the game starts. Also displays the estimated AI score.
 
@@ -17,17 +20,17 @@
     - [`rviz`](wiki/feedback_rviz) : we regularly use RViz, a well-known ROS tool that lets us visualize and debug our system with a real-time or simulated 3D render of the map, robots and virtual elements (collisions zones, waypoints, trajectories...).
     - [`sensors_simulator`](wiki/feedback_sensors_simulator) : simulates sensor data when the system is executed in simulation mode. Can also provide fake laser scans for `processing/particle_filter`.
 - **ai**
-    - [`game_status`](wiki/ai_game_status) : nœud responsable de donner l'état global du système aux autres noeuds. Diffuse un démarrage ou arrêt global du système suite à des événements dans les noeuds.
-    - [`scheduler`](wiki/ai_scheduler) : nœud qui décide des ordres à effectuer. Possède un arbre des actions possibles avec des liens de dépendance et prend des décisions dynamiquement en fonction des résultats donnés par les nœuds d'actions.
-    - [`scripts`](wiki/ai_scripts) : nœud auxiliaire à `ai/scheduler`, permettant d'exécuter des enchainements d'actions qui ne seraient pas réalisables avec un simple arbre dans `scheduler`.
-    - [`timer`](wiki/ai_timer) : nœud publiant le temps écoulé et restant du match. Publie un message d'avertissement à la fin du match pour enclencher un arrêt total.
+    - [`game_status`](wiki/ai_game_status) : node that stores the main system statuses. Can be contacted by a node to start the game or halt the entire system (timer ended, critical failure).
+    - [`scheduler`](wiki/ai_scheduler) : this is the robot's AI. Selects which actions to perform, and adapts the next ones in case of problems or errors (enemy blocking the navigation path, node not responding, servo blocked...) by exploing a possibilities tree defined by the user.
+    - [`scripts`](wiki/ai_scripts) : auxilary node of `ai/scheduler`. Lets us execute complex actions that need proper coding and that wouldn't be feasible with a simple action tree in `scheduler`.
+    - [`timer`](wiki/ai_timer) : node that keeps track of how much time is left during the game. Publishes a HALT message ai `ai/game_status` to stop all node actions.
 - **memory**
-    - [`map`](wiki/memory_map) : sert de base de données des états et positions de tous les objets présents sur la carte (balles cubes, position des murs et obstacles fixes...), ainsi que les états des contenaires de la carte et du robot (combien de balles dans le réservoir à balles du robot, combien de cubes empilés sur la tour n°3...)
-    - [`definitions`](wiki/memory_definitions) : stockage de tous les fichiers de définition de tous les autres nœuds. Le nœud répond aux requêtes de demande de fichiers en donnant la version du fichier pour le bon robot (GR ou PR).
+    - [`map`](wiki/memory_map) : a database manager that holds all map walls, elements, waypoints, objects and robot characteristics. Also holds the main robot's containers' state (how many balls in the robot's main container, how many cubes in the tower #3...). Can generate occupancy images with the walls and dangerous objects (used in `navigation/pathfinder`).
+    - [`definitions`](wiki/memory_definitions) : node that holds all public definition files of all the nodes in the system. Replies to file retrieval requests with the path to the right file version according to which robot the system is on (GR or PR in our case).
 - **navigation**
-    - [`navigator`](wiki/navigation_navigator) : nœud qui gère l'exécution d'une trajectoire du robot d'un point A à un point B, en l'adaptant dynamiquement si des collisions ou obstacles sont prévus pendant le mouvement. Commande `drivers/ard_asserv` pour exécuter la trajectoire.
-    - [`pathfinder`](wiki/navigation_pathfinder) : grâce à une carte connue, donne une trajectoire possible d'un point A à B en prenant en compte les obstacles connus lorsque `navigation/navigator` le demande.
-    - [`collisions`](wiki/navigation_collisions) : écoute les données de la ceinture, du lidar et d'autres capteurs pour déterminer s'il va y avoir collision entre le robot en mouvement et un obstacle. Notifie `navigation/navigator` quand il y a collision prévue.
+    - [`navigator`](wiki/navigation_navigator) : Node that manages a robot trajectory from point A to B. Dynamically adapts to events (enemy blocking the way, imminent collision...) and automatically tries different routes to the destination before giving up.
+    - [`pathfinder`](wiki/navigation_pathfinder) : takes the map bmp file generated by `memory/map` containing the walls and dangerous objects positions and replies to `navigation/navigator`'s requests with a valid navigation path that avoids all map and dynamic obstacles.
+    - [`collisions`](wiki/navigation_collisions) : listens to all sensors data and gets the current robot's speed and path to predict a collision with any dangerous obstacle while navigating. Notifies `navigation/navigator` when a collision is seen.
 - **movement**
     - [`actuators`](wiki/movement_actuators) : sert de dispatcher de requêtes d'actions de mouvement (commande de moteurs, servos,  glissières... autres que l'asservissement) vers le bon driver connecté au moteur en question à commander.
 - **recognition**
@@ -36,17 +39,13 @@
     - [`cp_recognizer`](wiki/recognition_cp_recognizer) : utilise la caméra RGB pour reconnaitre le plan de construction (spécifique 2018).
     - [`cube_finder`](wiki/recognition_cube_finder) : utilise les données filtrées de `lidar_objects` et données brutes pour trouver les positions des cubes (spécifique 2018).
 - **processing**
-    - [`lidar_objects`](wiki/processing_lidar_objects) : écoute les points bruts du lidar pour reconnaître et publier une listes de segments et cercles trackés au cours du temps.
+    - [*`obstacle_detector`*](wiki/ext_obstacle_detector) : listens to the lidar scands published by `urg_node` and simplifies the scan points to segments and circles. The circles are tracked in time and thus published with an instantaneous speed.
     - [`belt_interpreter`](wiki/processing_lidar_objects) : écoute les données brutes de la ceinture et interprete si les distances trouvées visent un mur statique de la map ou un objet inconnu.
 - **drivers**
-    - [`lidar`](wiki/drivers_lidar) : se connecte au lidar et publie les points bruts.
-    - [`imu`](wiki/drivers_imu) : se connecte à la centrale inertielle et publie les données brutes.
-    - [`displacement`](wiki/drivers_displacement) : se connecte que capteurs de recalage et publie les distances.
     - [`camera`](wiki/drivers_camera) : publie au choix une photo sur demande ou un flux vidéo en continu venant d'une caméra RGB.
-    - [`pico_flexx`](wiki/drivers_pico_flexx) : se connecte à la caméra ToF et publie le nuage de points 3D brut.
     - [`ax12`](wiki/drivers_ax12) : se connecte aux servos AX12 et éxecute les commandes de mouvement reçues depuis `movement/actuators`.
     - [`ard_asserv`](wiki/drivers_ard_asserv) : se connecte à l'arduino gérant l'asservissement et envoie les requêtes d'action de `navigation/navigator`. Retourne le statut de l'asserv et les données d'odométrie.
     - [`ard_others`](wiki/drivers_ard_others) : se connecte à l'arduino gérant les moteurs et servomoteurs et envoie les requêtes d'action de `movement/actuators`. Retourne les données des capteurs branchés à l'arduino (e.g. ceinture).
     - [`ard_hmi`](wiki/drivers_ard_hmi) : se connecte à l'arduino gérant l'écran de sélection de stratégie/couleur d'équipe et remonte les informations sélectionnées à `ai/scheduler`.
-- **external nodes** (existing packages around the internet used in our system)
-    - [`obstacle_detector`](wiki/ext_obstacle_detector) : listens to the lidar scands published by `urg_node` and simplifies the scan points to segments and circles. The circles are tracked in time and thus published with an instantaneous speed.
+    - [*`pico_flexx`*](wiki/ext_pico_flexx) : se connecte à la caméra ToF et publie le nuage de points 3D brut.
+    - [*`urg_node`*](wiki/ext_urg_node) : Hokuyo LiDAR driver. Connects to the Hokuyo (automatically finds the port) and published the raw scans on topic `/scan`. 
