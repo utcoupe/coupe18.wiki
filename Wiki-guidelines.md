@@ -10,7 +10,7 @@ Below is a structure that you must follow when creating a new page. The followin
 - Running the package
 - How it works
 
-Now go copy&paste the markdown text below and change the dummy text to a super-instructive package description!
+Now go copy&paste the markdown text below and change the dummy text to a super-instructive package description! (..read the dummy text first right, I mean this is where the true guidelines are 🤔)
 
 # Description
 This package is super duper freaking awesome! It lets us put a jetpack inside our robot and make it fly 🚀.
