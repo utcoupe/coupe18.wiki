@@ -4,7 +4,6 @@ When writing a page about a node in the project, following a few simple rules he
 Below is a structure that you must follow when creating a new page. The following sections are mandatory:
 - Description
     - Authors and versions
-- Installation
 - Configuration
 - Communication
 - Running the package
@@ -21,9 +20,6 @@ This package is super duper freaking awesome! It lets us put a jetpack inside ou
     - Main new feature here
 - **v1.0 (P18) : @Jetpacker**
     - Supporting communication with the jetpack arduino, can now fly (with some accuracy).
-
-# Installation
-Package installation process. Please give an easy-to-follow set of commands or installation steps; as well as all exact dependencies, how to install them and whether they are installed by the `scripts/utcoupe_install_script.sh` installation helper.
 
 # Configuration
 This is where you explain how to write the XML files, config files, etc. 
@@ -77,3 +73,5 @@ rosrun jetpack_physicist physicist_node.py
 
 # How it works
 Finally, you can give a extensive explanation on how the code works! Use any markdown structure to convey your ideas. The more there are images and schematics, the better!
+
+If you use external python modules or C++ libraries, don't forget to mention how they are used in your package.
