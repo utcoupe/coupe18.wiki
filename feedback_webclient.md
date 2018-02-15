@@ -1,25 +1,83 @@
-# feedback_webclient
+# Description
 
-Le webclient permet d'interagir facilement avec les éléments ROS depuis une simple page web, hébergée sur le robot. C'est une adaptation et amélioration du [ros-control-center](https://github.com/pantor/ros-control-center).
+The webclient is not a ROS package. It is a web app that can be accessed via a browser. This app provides an interface and tools to monitor and interact with the ROS system, running locally or on a robot.
 
-## Technologies
-### Nœuds ROS
+It is forked from the [ros-control-center](https://github.com/pantor/ros-control-center).
 
-- [**rosbridge**](http://wiki.ros.org/rosbridge_suite) est un meta-packet fournissant des outils comme un **serveur WebSocket** qui permet de transporter des données de manière bidirectionnelle entre le système ROS et l'extérieur.
-- [**tf2_web_republisher**](http://wiki.ros.org/tf2_web_republisher) permet de compléter rosbridge en ajoutant l'option d'interagir avec des **transforms** [tf2](http://wiki.ros.org/tf2).
+#### Authors and versions
+- **v1.0 (A17) : @milesial**
+    - Simple fork of the [ros-control-center](https://github.com/pantor/ros-control-center)
+    - Listens and publish on topics
+    - Calls services
+    - Changes parameters
+- **v2.0 (A17) : @milesial**
+    - Topics in the diagnostic tab
+    - Services in the control tab
+    - Displays TF transforms
+    - Able to display lidar points
+    - Tab to tweak the PID and display graphs
+    - Auto-detects dead and alive topics/services
+    - More settings
+    - Log level choice for the console output
+- **v3.0 (in progress) : @milesial**
+    - Calls and monitor actions
+    - Switch to CSS grid
+    - Clean template system
 
-### Client
-- [**AngularJS**](https://angularjs.org/) fournit un système de **templates** HTML qui permet une grande modularité, ainsi que du **data-binding**, utile pour l'actualisation automatique des données affichées.
-- [**Bootstrap**](http://getbootstrap.com/) et son adaptation à angular [UI Bootstrap](http://angular-ui.github.io/bootstrap/) permettent de développer rapidement une **interface** cohérente et responsive.
-- [**roslibjs**](http://wiki.ros.org/roslibjs) permet de communiquer par **WebSockets** avec le serveur rosbridge. Il permet de publier sur des topics, les écouter, appeler des services et des [actions](http://wiki.ros.org/actionlib), ainsi que d'interagir avec les paramètres ou les transforms tf2.
-- [**Chart.js**](http://www.chartjs.org/) et son adaptation à angular [angular_chart.js](https://jtblin.github.io/angular-chart.js/) sont utiles pour afficher les différentes **courbes d'asservissement** lors du réglage du PID.
-- [**underscore.js**](http://underscorejs.org/) est un ensemble d'outils pratiques pour travailler sur des listes ou dictionnaires.
-- [**three**](https://threejs.org/) est utilisé pour afficher un **simulateur** en 3 dimensions.
-- [**raphael**](https://dmitrybaranovskiy.github.io/raphael/) permet de simplifier l'utilisation d'images vectorielle, notamment pour l'affichage des points de **lidar**.
+# Configuration
 
-## Onglets
+You can tell the webclient about the expected services and topics of the system so they will be displayed differently if they are offline, instead of just disappearing. To define them, you have to set the `$rootScope.domains` variable in the `run` function, in the `app.js` file.
 
-### Diagnostic
-### Asserv
-### Télécommande
-### Settings
+Note that services and topics that are not defined in this variable will still be displayed on the webclient when alive.
+
+This variable is a list of objects, each object defines a domain and has 3 elements : 
+- **name** : the name of the domain
+- **topics** : a list of the expected topics for this domain
+- **services** : a list of the expected services for this domain
+
+## Example
+For example, this is a valid configuration, with only one domain : 
+```javascript
+$rootScope.domains = [{
+    name: 'drivers',
+    topics: ['ard_asserv/pose2d',
+             'ard_asserv/speed'],
+    services: ['ard_asserv/emergency_stop',
+               'ard_asserv/goto',
+               'ard_asserv/set_pos',
+               'ard_asserv/speed',
+               'ard_asserv/pwm',
+               'ard_asserv/management',
+               'ard_asserv/parameters']
+    }];
+```
+# Communication
+The app is a socket client that communicates with the socket server provided by [rosbridge](http://wiki.ros.org/rosbridge_suite). To display tf transforms, it talks to [tf2_web_republisher](http://wiki.ros.org/tf2_web_republisher).
+
+
+# Running the package
+First, make sure rosbridge and tf2_web_republisher are running where the ROS system is running: 
+```sh
+roslaunch rosbridge_server rosbridge_websocket.launch
+rosrun tf2_web_republisher tf2_web_republisher
+```
+
+Next, on your machine or on the robot, go into the **webclient** directory and run : 
+```sh
+npm start
+```
+to start the HTTP server.
+
+Note : If you haven't installed the dependencies, run `npm install --only=prod` before.
+
+If you have started the HTTP server locally, go to [http://localhost:8080](http://localhost:8080). Else, go to `http://<remote_ip>:8080`.
+
+You can finally go in the settings tab and check that the server IP matches the IP of the machine running rosbridge.
+
+
+# How it works
+- [**AngularJS**](https://angularjs.org/)
+- [**Bootstrap**](http://getbootstrap.com/)
+- [**roslibjs**](http://wiki.ros.org/roslibjs)
+- [**Chart.js**](http://www.chartjs.org/)
+- [**underscore.js**](http://underscorejs.org/)
