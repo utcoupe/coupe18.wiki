@@ -16,7 +16,7 @@
 
 ### ROS Nodes
 - **feedback**
-    - [`webclient`](wiki/feedback_webclient) : web server that provides an easy way to manually publish on topics or send service/action requests, diagnose topic data and visualize many of the important nodes' elements.
+    - [`webclient`](wiki/feedback_webclient) : web app that provides an easy way to manually publish on topics or send service/action requests, diagnose topic data and visualize many of the important nodes' elements.
     - [*`rviz`*](wiki/feedback_rviz) : we regularly use RViz, a well-known ROS tool that lets us visualize and debug our system with a real-time or simulated 3D render of the map, robots and virtual elements (collisions zones, waypoints, trajectories...).
     - [`sensors_simulator`](wiki/feedback_sensors_simulator) : simulates sensor data when the system is executed in simulation mode. Can also provide fake laser scans for `processing/particle_filter`.
 - **ai**
