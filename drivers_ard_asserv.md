@@ -1,3 +1,53 @@
+# Description
+This package is the driver interface between the ROS system and the controller board.
+
+#### Authors and versions
+- **v1.0 (A17) : @tfuhrman**
+    - First version of the driver with the controller board based on Arduino
+    - Simulation of the robot displacement
+
+# Configuration
+For now there is no configuration file to use the driver.
+
+
+# Communication
+The communication is divided in two sections : the first one is for the communication with the ROS system and the second one for the communication with the controller board.
+
+## ROS system
+
+### Servers
+| Server name | Type | Function |
+| --- | --- | --- |
+|`/drivers/ard_asserv/goto_action` | Action | X |
+|`/drivers/ard_asserv/goto` | Service | Ask the robot to move. Use action goto_action instead. |
+|`/drivers/ard_asserv/pwm` | Service | Ask the robot to move, using PWM command. |
+|`/drivers/ard_asserv/speed` | Service | Ask the robot to move, using speed command. |
+|`/drivers/ard_asserv/set_pos` | Service | Set the position of the robot. This will over-right the current position of the robot in the control board. |
+|`/drivers/ard_asserv/emergency_stop` | Service | Set the emergency flag, if true, the robot will stop immediately. If false, the robot will move again (if emergency_stop previously set). |
+|`/drivers/ard_asserv/parameters` | Service | Change robot parameters |
+|`/drivers/ard_asserv/management` | Service | X |
+|`/drivers/ard_asserv/pose2d` | Topic | Robot pose2d (x, y) in meters and angle in radians, computed by the control board, using odometry. |
+|`/drivers/ard_asserv/speed` | Topic | Robot speed (linear, pwm_speed and wheel_speed for each side), computed by the control board, using odometry. |
+
+### Clients and subscriptions
+No clients nor subscriptions.
+
+## Controller board
+//TODO
+
+# Running the package
+//TODO add port_finder
+
+```bash
+rosrun drivers_ard_asserv ard_asserv_node.py
+```
+
+# How it works
+//TODO
+
+
+** old documentation, to remove and put in the new one **
+
 # Package summary
 
 This package is a driver to interface the ROS system and the control board (currently and Arduino), which handles the movement of the robot.
