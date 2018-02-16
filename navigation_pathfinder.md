@@ -2,8 +2,17 @@
 C'est un programme qui détermine le plus court chemin entre deux postions, en évitant les obstacles. Il doit être efficace pour ne pas attendre trop longtemps sa réponse.
 
 #### Authors and versions
-- **v0.0.1 (A17) @Mindstan
+- **v0.0.1 (A17) @Mindstan**
     - Package created with a cleaner code than P15/P17
+
+# Configuration
+This program loads the static obstacles (in our case the table shape) from an image with the path `ros_ws/src/navigation_pathfinder/def/map.bmp`. We're using the C++ SFML library in order to load and read it. In option, by using `dynamic_reconfigure` (gui or command line) you can enable the generation of a debug image every time the program finds a path.
+
+# Communication
+### Servers
+Server name | Type | Function
+--- | --- | ---
+`/navigation/navigator/find_path` | `navigation_pathfinder::FindPath` | Tries to find a path between given start and end positions. If it succeeds, it returns the smooth path. Else `success` value is `false`.
 
 # How it works (french)
 
