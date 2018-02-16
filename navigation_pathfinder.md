@@ -1,6 +1,13 @@
-***Le "Pathfinder"***
-
+# Description
 C'est un programme qui détermine le plus court chemin entre deux postions, en évitant les obstacles. Il doit être efficace pour ne pas attendre trop longtemps sa réponse.
+
+#### Authors and versions
+- **v0.0.1 (A17) @Mindstan
+    - Package created with a cleaner code than P15/P17
+
+# How it works (french)
+
+***Le "Pathfinder"***
 
 **L'algorithme**
 
