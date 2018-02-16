@@ -41,7 +41,7 @@
     - [`cube_finder`](wiki/recognition_cube_finder) : uses the lidar information fo find and estimate the cubes' positions and states arouns the table (2018 specific).
 - **processing**
     - [*`obstacle_detector`*](wiki/ext_obstacle_detector) : listens to the lidar scands published by `urg_node` and simplifies the scan points to segments and circles. The circles are tracked in time and thus published with an instantaneous speed.
-    - [`belt_interpreter`](wiki/processing_lidar_objects) : lsitens to the raw belt sensors data and publishes ROS tf frames and associated rectangles (representing the measured value and uncertainty tolerances).
+    - [`belt_interpreter`](wiki/processing_lidar_objects) : listens to the raw belt sensors data and publishes ROS tf frames and associated rectangles (representing the measured value and uncertainty tolerances).
 - **drivers**
     - [`camera`](wiki/drivers_camera) : connects to a RGB camera and publishes the raw feed.
     - [`ax12`](wiki/drivers_ax12) : connects to the AX12 Dynamixel SDK framework and acts as a wrapper with an action server and dynamic parameter configurator.
