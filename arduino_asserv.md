@@ -74,19 +74,41 @@ Order name | Corresponding order | Arguments | Function
 --- | --- | --- | ---
 `START` | S | none | Ask the Arduino board to start. Before being started the board will not accomplish any orders.
 `HALT` | H | none | Ask the Arduino board to halt.
-`START` | S | none | Ask the Arduino board to start.
-`START` | S | none | Ask the Arduino board to start.
+`GOTOA` | c | x (int in mm), y (int in mm), a (decimal in rad), direction (int, -1 is backward, 1 is forward, 0 is any, optional) | Ask the Arduino board to move to a position with and angle.
+`GOTO` | d | x (int in mm), y (int in mm), direction (int, -1 is backward, 1 is forward, 0 is any, optional) | Ask the Arduino board to move to a position.
+`ROT` | e | a (decimal in rad) | Ask the robot to move to a an angle (can't turn more than 1 turn).
+`ROTNOMODULO` | a | a (decimal in rad) | Ask the robot to move to a an angle (can't turn more than 1 turn).
+`KILLG` | f | none | Go to next internal order.
+`CLEANG` | g | none | Remove all internal orders.
+`PIDLEFT` | p | p (decimal), i (decimal), d (decimal) | Set the PID coefficients of the left wheel.
+`PIDRIGHT` | i | p (decimal), i (decimal), d (decimal) | Set the PID coefficients of the right wheel.
+`PIDALL` | u | p (decimal), i (decimal), d (decimal) | Set the PID coefficients of the two wheels.
+`PWM` | k | left (int), right (int), duration (int, ms) | Ask the robot to move using a PWM signal. Left and right parameters has to be lower than 255 (maximal power is applied on motors).
+`SPD` | b | linear (int, m/s), angular (int, rad/s), duration (int, ms) | Ask the robot to move using speed. You have to set linear OR angular but not both.
+`ACCMAX` | l | acceleration (int, m/s²) | Set the maximal acceleration of the robot.
+`SPDMAX` | x | linear (int, m/s), ratio (decimal) | Set the maximal linear speed and angular speed ratio of the robot.
+`SET_POS` | m | x (int in mm), y (int in mm), a (decimal in rad) | Set the robot position. This will over-right the current robot position.
+`PAUSE` | q | none | Pause the control.
+`RESUME` | r | none | Resume the control.
+`RESET_ID` | s | none | Reset the last finished id to 0.
+`SETEMERGENDYSTOP` | A | enable (int, 0 disable, 1 enable) | Enables or disables the emergency_stop mode.
+
+Note : if you check the _protocol.h_ file you will see more orders. There are not present here because not used.
+
+### Example
+
+If you open a serial connection with the Arduino (Putty, CuteCom, Minicom) board you can directly send orders using the protocol.
+
+```S;0;``` : to start the Arduino board
+
+```m;1;0;0;0;``` : to set the robot position to (0, 0, 0)
+
+```c;2;1000;1500;3.1415;1``` : to ask the robot to go in (1000, 1500, 3.1415) position, forward
 
 # Running the package
-Just launch the node :
-```bash
-rosrun port_finder port_finder_node.py
-```
-
-Warning : the node can take a minute to be fully initialized because it will check a lot of things on the connected components.
+Compile and upload the code on an Arduino board, the package will run automatically when the Arduino is powered up.
 
 # How it works
 
 //TODO control law
-
 //TODO PID setting
