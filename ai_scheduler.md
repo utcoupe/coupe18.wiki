@@ -1,11 +1,11 @@
 # Description
-The scheduler is the AI's heart. It's role is to manage a tree of possible actions during a match, while dynamically adapting the current strategy when problems are encountered (e.g. navigation plan blocked by an enemy, door locked, servo or internal component not responding...). The tree is defined in an XML file; the scheduler then explores it by sending the corresponding request to the inferior nodes, while adapting the following requests based on the received answers.
+ai/scheduler is the AI's ❤️. It's role is to manage a tree of possible actions during a match, while dynamically adapting the current strategy when problems are encountered (e.g. navigation plan blocked by an enemy, door locked, servo or internal component not responding...). The tree is defined in an XML file; the scheduler then explores it by sending the corresponding requests to the inferior nodes, while adapting the following ones based on the received answers.
 
-Therefore, the idea is to define a "possibilities tree" of a match in the XML files for a certain robot. It is possible to give dependencies between tasks, execution orders, simultaneous requests, etc.
+Therefore, the idea is to define a "possibilities tree" of a game in the XML files for a certain robot. It is possible to give dependencies between tasks, execution orders, simultaneous requests, etc. which is what makes the tree adaptive to errors.
 
 #### Authors and versions
 - **v0.1 (A17) : @MadeInPierre**
-    - General parsing and decision structure
+    - Main parsing and decision structure
     - ActionLists supporting order and execution modes
     - Support order requests for services only
 - **v0.2 (A17) : @Milesial**
@@ -13,27 +13,28 @@ Therefore, the idea is to define a "possibilities tree" of a match in the XML fi
 - **v1.0 (fin A17) : @MadeInPierre**
     - Supporting topic and (blocking for now) action request types
     - ActionLists now support while and for loops
-    - Strategy start with HMI arm event and end with game_status HALT event.
+    - Supporting team-specific tasks in the XML files
+    - Strategy starts with an HMI arm event and ends with a game_status HALT event.
     
 
 # Installation
 The node doesn't require any particular dependency, aside from `rospy` (ROS python library for communication) and the existence of the nodes where requests are sent to.
 
 # Configuration
-Two main elements need to be configured in order to have a working strategy : a python dictionary located inside `ai_scheduler/src/scheduler_communication.py`, which gives the proper ROS classes to the scheduler corresponding to the given server destination name; as well as the files `1_strategies.xml`, `2_actions.xml` and `3_orders.xml` located at `memory_definitions/def/robots/<robot_name>/ai/*.xml`
+Two main elements need to be configured in order to have a working strategy : a python dictionary located inside `ai_scheduler/src/scheduler_communication.py`, which gives the proper ROS classes to the scheduler corresponding to the given server destination names; as well as the files `1_strategies.xml`, `2_actions.xml` and `3_orders.xml` located at `memory_definitions/def/robots/<robot_name>/ai/*.xml`.
 
 ### Creating the robot's strategies, actions and orders (XML files)
 The structure the scheduler follows for managing the actions tree relies on 4 main concepts:
-- **Orders**, defined in the file `3_ordres.xml` : they are the scheduler soul 🙏. They represent the real ROS messages (topics pub and sub, service calls, action requests) that will be sent to the inferior nodes.
-- **Actions**, defined in the file `2_actions.xml` : they are a list of Orders or other Actions defined in the file. They are a way of declaring a set of orders that are independent from the possible strategies the robot could follow. For isntance, an action called `go_fire_balls` can be used in many different strategies; it is better to define this associated set of actions once (in an action) in order to reference it in all the strategies that needed (no copy&paste allowed, ever 🚫).
-- **Action Lists**, that can be included inside Actions or Strategies: they are the scheduler's intelligence 💪, or a list of actions and orders with many optional execution orders and modes. This is where we can define conditions, number of executions, and dependencies or the descending tasks. This is is the tool that lets the scheduler adapt itself and be "intelligent". Note that Actions are in reality nothing more than ActionLists that can reference themselves; you can then also define execution modes in Actions.
-- **Strategies**, defined in the file `1_strategies.xml` : a strategy represents a specific tree of actions in a game. This file lets you create several alternate trees for a same robot: this is lets the user choose a specific strategy to apply at the robot startup according to the team we are against with! Can also be useful to create small action trees for testing purposes without deleting the main game tree. A strategy can have `actionref`, `orderref` or `actionlist` elements.
+- **Orders**, defined in the file `3_orders.xml` : they are the scheduler soul 🙏. They represent the real ROS messages (topics pub and sub, service calls, action requests) that will be sent to the inferior nodes.
+- **Actions**, defined in the file `2_actions.xml` : they are a list of Orders and other Actions defined elsewhere in the file. They are a way of declaring a set of Orders that are independent from the strategies the robot could follow. For instance, an action called `go_fire_balls` can be used in many different strategies; it is better to define this associated set of actions once (in an action) in order to reference it once in all the concerned strategies (no copy&paste allowed, ever 🚫).
+- **Action Lists**, that can be included inside Actions or Strategies: they are the scheduler's intelligence 💪, or rather a list of actions and orders with many optional execution orders and modes. This is where we can define conditions, number of executions, dependencies and relationships with the ActionList's subtasks. This is the tool that lets the scheduler adapt itself and be "intelligent". Note that Actions are in reality nothing more than ActionLists that can reference themselves; you can also define execution modes and orders in Actions.
+- **Strategies**, defined in the file `1_strategies.xml` : a strategy represents a specific tree of actions in a game. This file lets you create several alternate trees for a same robot: The user will then be able to choose a specific strategy to apply at the robot startup according to the team we are against with! Can also be useful to create small action trees for testing purposes without deleting the main game tree. A strategy can have `actionref`, `orderref` or `actionlist` elements.
 
 #### Order definitions
-The orders are defined in the file `3_orders.xml`. The `<order>` node has to have a `ref` attribute, in order for it to be referenced from the outside. It can take an optional `duration` attribute, which is a manual estimation. This node must have a `<message>` child node, with a `dest` attributes, representing the service or action the message will be sent to. A message node holds multiple `<param>`, mirroring the structure of the ROS request message sent. Each `<param>` has a `name`, matching the name of the parameter in the ROS message, and a `type`, used to parse the parameter. A parameter can be `optional`, which means it doesn't have to be filled when the order is called (the default value will be put in by ROS). It can be `preset` : in that case, the parameter cannot be set when the order is called, the value is constant and cannot be changed. To finish, default values can be set in the order definition. Note that a param with a default value is therefore optional, and a param cannot be preset and optional.
+Orders are defined in the file `3_orders.xml`. The `<order>` XML node needs to have a `ref` attribute, in order for it to be referenced from the outside. It can take an optional `duration` attribute, which is a manual estimation of how long the order will take to execute (ai/scheduler can adapt its next requests according to how much time's left *TODO not yet*). This node must have a `<message>` child node, with a `dest` attribute, representing the service or action destination the message will be sent to. A message node holds multiple `<param>`, mirroring the structure of the ROS request message sent. Each `<param>` has a `name`, matching the name of the parameter in the ROS message, and a `type`, used to parse the parameter while building the request. A parameter can be `optional`, which means it doesn't have to be filled when the order is called (the default value will be put in by ROS). It can be `preset` : in that case, the parameter cannot be set when the order is called, the value is constant and cannot be changed. To finish, default values can be set in the order definition. Note that a param with a default value is therefore optional, and a param cannot be preset and optional.
 
 ##### Example
-Let's assume we want to send a request to `/asserv/goto`, with the following ROS definition :
+Let's assume we want to send a request to `/asserv/goto`, wich has the following ROS definition :
 ```
 geometry_msgs/Pose2D position
 float64 number
@@ -71,10 +72,10 @@ Let's continue with our defined order from above. Suppose we want to reference i
 
 #### Action definitions
 
-The actions are defined in the file `2_actions.xml`. The `<action>` node has to have a `ref` attribute, in order for it to be referenced from the outside. This node has three children :
-- The `<conditions>` node is yet to be implemented.
+The actions are defined in the file `2_actions.xml`. The `<action>` node has to have a `ref` attribute, in order for it to be referenced from the outside (other actions or strategies). This node has three children:
+- The `<conditions>` node is *TODO yet to be implemented*.
 - The `<params>` node holds all the parameters used when calling this action. They are defined identically to the parameters in the message of an order, seen above, with the `name`, `type`, `preset` and `optional` attributes. For them to be useful, the parameters given to an action have to be passed to the orders or the actions that are called from this action. This will be discussed in the next part.
-- The `<action>` node doc is TODO
+- The `<actions>` node is the main definition element. It defines the list of subtasks, which can be `actionref`, `orderref` or `actionlist` nodes. Note that this node is internally interpreted as an ActionList: you can specify the `exec`, `order` and `repeat` attributes and ai/scheduler will execute the subtasks with the preferences you just set.
 
 #### Action parameters binding
 An action has a bunch of children (`orderref` and/or `actionref`). The parameters of the parent action can be passed to these children for them to use them. To do that, we use the `bind` attributes on the children's parameters like so :
@@ -84,7 +85,7 @@ An action has a bunch of children (`orderref` and/or `actionref`). The parameter
   <params>
     <param name="speed"/>
   </params>
-  <actions exec="all" order="linear">
+  <actions exec="all" order="linear" repeat="2">
     <orderref ref="wheels_goto">
       <target_pos>
         <x>6.5</x>
@@ -103,8 +104,96 @@ Here, the order `wheels_goto` requires two parameters. The `target_pos` one is g
 The call of an action works the same as the order reference, replacing `orderref` by `actionref`.
 
 #### Adding new parameter types
-In order to parse correctly all wanted type, one has to add a parser class, child of the `Param` class, for each type of parameter. Check out `ai_params.py` for more details.
+In order to parse correctly all wanted type, one has to add a parser class, child of the `Param` class, for each type of parameter. Check out `src/scheduler/tasks/params.py` for more details.
 
+#### ActionList definitions
+Actions and Strategies can include another XML node type that lets us define the dependencies, repeat loops and execution modes and orders between `actionref` or `orderref` elements. They do not directly trigger any ROS request, but are here only to the the AI's "adaptiveness". 
+
+Declaring an `actionlist` is very simple: you simply define the XML node with the optional attributes `exec`, `order` and `repeat` (see the explanation below) and then directly put your `actionref` and/or `orderref` references inside the node. Here are a few valid examples:
+
+```xml
+<actionlist exec="+" repeat="while">
+    <orderref .../>
+    <actionref .../>
+    <actionlist order="simultaneous">
+        ...
+    </actionlist>
+</actionlist>
+```
+
+##### The Execution Mode attribute
+All subtasks references declared inside the list will be executing on a certain execution mode. When no `exec` attribute is defined, the default value "all" is taken.
+
+The execution mode defines the condition on which the list will be considered as successfully executed based on the subtasks' execution results. You may sometimes want to create a set of subtasks where the entire group would be considered successful if at least one subtask ran successfully, for example. Here are all the available options:
+
+Mode | What it does
+--- | ---
+`all` | All subtasks must have ran successfully for the list to be considered successful.
+`one` | Exactly one subtask among all subtasks must have ran successfully for the list to be considered successful. If a task runs successfully, all other subtasks are blocked and will never run.
+`+` | At least one subtask must have ran successfully for the list to be considered successful. The scheduler will try all subtasks before giving the final list status.
+
+##### The Execution Order attribute
+You can also set the order in which the subtasks will be executed. When no `order` attribute is defined, the default value "linear" is taken.
+
+Here are your options:
+Order | What it does
+--- | ---
+`linear` | scheduler will follow the XML definition order, going from top to bottom one by one.
+`random` | scheduler will take a random subtask to execute at each step.
+`simultaneous` | *TODO not supported yet* All subtasks will be triggered at once.
+`fastest` | scheduler will execute the substasks that take less time to execute first, using the `duration` attribute that can be set in an Order definition. This is only based on a manual estimation.
+`mostreward` | scheduler will take the subtask that would give the most amount of reward (game score) at each new execution.
+
+##### The Loop attribute
+Finally, you can also make a list repeat several times. 
+
+Loop type | What it does
+--- | ---
+`<any number > 0>` | For loop : the list will be repeated by the given amount of times.
+`while` | The list will be repeated as long as the previous execution was successful.
+
+#### Strategies
+Strategies are very simple to create. The `strategy` node takes a `name` attribute that will be displayed on the HMI selection screen at startup. The node must include two children notes: 
+- An `actions` node, which is an ActionList (`exec`, `order` and `repeat` attributes allowed) containing the tasks that will be executed when the strategy is started.
+- An `actions_onfinish` node, with a ActionList of subtasks that will be executed when all actions are finished or the strategy execution is stopped prematurely (game_status HALT, timer ended...). *TODO never executes this list yet, not implemented*
+
+The root `strategies` node must have a `teams` node among the `strategy` nodes, which sets the names of teams the robot can play in. See the next section for using teams with ai/scheduler.
+
+Here is an example of a valid `1_strategies.xml` file:
+```xml
+<strategies>
+    <teams>
+        <team name="green"/>
+        <team name="orange"/>
+    </teams>
+    <strategy name="best_strat_ever">
+        <actions name="In-Game Actions">
+	    <actionref ref="game_start"/>
+
+	    <actionlist name="Main actions">
+	        <actionref ref="activate_button"/>
+	        <actionref ref="push_grape_1"/>
+	    </actionlist>
+        </actions>
+        <actions_onfinish name="After-Game Actions">
+        </actions_onfinish>
+    </strategy>
+    <strategy name="test_asserv" .../>
+</strategies>
+```
+
+#### Using teams
+You may sometimes want certain tasks to execute if the robot is in a certain team only. Simply create a `team` node inside any Strategy, ActionList or Action with a `name` attribute pointing to the team the subtasks will execute with.
+
+```xml
+<actionlist>
+    <actionref .../>
+    <team name="green">
+        <actionref .../>
+        <orderref .../>
+    </team>
+</actionlist>
+```
 
 ### Giving the scheduler the ability to speak
 All server destinations written in the Orders' XML definitions **must** be be added in the python dictionary in `ai_scheduler/src/scheduler_communication.py`. This lets ai/scheduler send the Order requests to the ROS nodes, and know what each destination represent (a topic where subscribers are waiting, a topic where messages are being published, a service server or an action server), as the XML files can't provide the python classes that describe the ROS messages to be sent. When a new destination is created, you just have to add a dictionary entry according to the following rules:
