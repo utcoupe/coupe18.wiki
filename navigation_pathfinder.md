@@ -9,13 +9,18 @@ C'est un programme qui d√©termine le plus court chemin entre deux postions, en √
     - The program is connected with [`belt_interpreter`](wiki/processing_belt_interpreter) and [`lidar_objects`](wiki/processing_lidar_objects)
 
 # Configuration
-This program loads the static obstacles (in our case the table shape) from an image with the path `ros_ws/src/navigation_pathfinder/def/map.bmp`. We're using the C++ SFML library in order to load and read it. In option, by using `dynamic_reconfigure` (gui or command line) you can enable the generation of a debug image every time the program finds a path.
+This program loads the static obstacles (in our case the table shape) from an image with the path `ros_ws/src/navigation_pathfinder/def/map.bmp`. We're using the C++ SFML library in order to load and read it. In option, by using `dynamic_reconfigure` (gui or command line) you can enable the generation of a debug image every time the program finds a path and temporary edit the safety margin applied on dynamic objects.
 
 # Communication
 ### Servers
 Server name | Type | Function
 --- | --- | ---
 `/navigation/navigator/find_path` | Service | Tries to find a path between given start and end positions. If it succeeds, it returns the smooth path. Else `success` value is `false`.
+### Clients and subscribtions
+Server name | Type | Function
+--- | --- | ---
+`/processing/belt_interpreter/rects_firtered` | Topic | Publishes rectangles representing obstacles seen by the belt.
+`/processing/lidar_objects/obstacles` | Topic | Publishes circles representing obstacles seen by the lidar.
 
 # How it works (french)
 
