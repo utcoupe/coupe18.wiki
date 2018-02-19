@@ -1,9 +1,13 @@
+Welcome to coupe18's wiki! Here you'll find all the documentation you need to understand how the current system works. If you start developing things and contributing to the project, don't forget to update and/or add to this wiki. 
+
+You'll first find general articles on how the system is organized. Below are also a summary of all the wiki pages related to all the system's nodes. Happy reading! 📚
+
 # General architecture
-- Installation
-- Main ROS message interactions *(dégueulasse oui, j'accepte tout don de schéma venant d'une âme charitable ^^')*
-[[https://github.com/utcoupe/coupe18/blob/master/doc/software_architecture/simple_links.png|alt=simple_architecture_links]]
-- Strategy launch procedure and game ending:
- [[https://github.com/utcoupe/coupe18/blob/master/doc/software_architecture/system_init_workflow.jpg|alt=system_init_workflow]]
+Here are some general articles that will introduce you to the system: what's the main philosophy that drives its architecture, how the nodes are organized, etc. Here is your homework, which is best to read with the set order:
+1. [[Installation troubleshooting]] : the general installation process is explained in the README file located in the project's root folder. If you encounter problems, see this section to solve them.
+2. [[General architecture and philosophy]] : how the system adapts to the different robots, namespaces organization, nodes launch conventions...
+3. [[Nodes interactions]] : main explanation with a map of all the system nodes, with explanations on who talks to who.
+4. [[Startup process and game ending]] : how the system starts all the nodes, how everything goes from initialized to in game internally and how the system stops after 100 seconds in game.
 
 # Technical documentation
 ***Note:** wanna create a new wiki page for a node or system component ? Please follow the [[Wiki Guidelines]] when doing so!*
