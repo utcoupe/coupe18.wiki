@@ -1,5 +1,5 @@
 # *Rules and Instructions*
-When writing a page about a node in the project, following a few simple rules helps the Wiki be consistent and homogeneous accross all existing pages. Thsi page provides a dummy example of how your page should look like
+When writing a page about a node in the project, following a few simple rules helps the Wiki be consistent and homogeneous accross all existing pages. This page provides a dummy example of how your page should look like.
 
 Below is a structure that you must follow when creating a new page. The following sections are mandatory:
 - Description
@@ -9,7 +9,7 @@ Below is a structure that you must follow when creating a new page. The followin
 - Running the package
 - How it works
 
-Now go copy&paste the markdown text below and change the dummy text to a super-instructive package description! (..read the dummy text first right, I mean this is where the true guidelines are 🤔)
+And that's it! Now go copy&paste the markdown text below and change the dummy text to a super-instructive package description! (..read the dummy text first right, I mean this is where the true guidelines are 🤔)
 
 # Description
 This package is super duper freaking awesome! It lets us put a jetpack inside our robot and make it fly 🚀.
