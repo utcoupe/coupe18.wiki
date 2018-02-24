@@ -15,7 +15,7 @@ This program loads the static obstacles (in our case the table shape) from an im
 ### Servers
 Server name | Type | Function
 --- | --- | ---
-`/navigation/navigator/find_path` | Service | Tries to find a path between given start and end positions. If it succeeds, it returns the smooth path. Else `success` value is `false`.
+`/navigation/pathfinder/find_path` | Service | Tries to find a path between given start and end positions. If it succeeds, it returns the smooth path. Else `success` value is `false`.
 ### Clients and subscribtions
 Server name | Type | Function
 --- | --- | ---
