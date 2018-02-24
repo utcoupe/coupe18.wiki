@@ -16,7 +16,18 @@ No specific configuration is required.
 
 # Communication
 ### Servers
-
+Server name | Type | Function
+--- | --- | ---
+`/navigation/navigator/goto_action` | Action | Tries to move the robot to the target position. Has an option to disable (dynamic) collision checking, force a certain direction of the move (forward/backward) and force a certain angle on the target position.
+`/navigation/navigator/gotowaypoint_action` | Action | Same as `/navigation/navigator/goto_action`, put takes a waypoint name instead of a position.
+`/navigation/navigator/status` | Topic | Send the status of the navigator (navigating, stop, idle) and the list of waypoints currently queued in the asserv. Principal client is collision.
 ### Clients and subscribtions
+Server name | Type | Function
+--- | --- | ---
+`/drivers/ard_asserv/goto` | Service | [Not used] Asks the asserv to move the robot. This service doesn't tell if it succeeds to move !
+`/drivers/ard_asserv/pose2d` | Service | [Not used] Gives the current robot position returned by the arduino_asserv.
+`/drivers/ard_asserv/goto_action` | Action | Asks the asserv to move the robot. Tell if the robot succeeds to move.
+`/drivers/ard_asserv/management` | Service | Allows to manage the driver and the arduino.
+`/drivers/ard_asserv/emergency_stop` | Service | Tells to the driver to activate the emergency_stop.
 
 # How it works
