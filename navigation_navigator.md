@@ -12,7 +12,7 @@ This program is an interface between the AI and the drivers. It takes a target p
     - Target position can be a named waypoint
 
 # Configuration
-No specific configuration is required.
+No specific configurations are required.
 
 # Communication
 ### Servers
