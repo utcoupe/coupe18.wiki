@@ -33,5 +33,6 @@ Server name | Type | Function
 `/navigation/collision/set_active` | Service | Activate or disactivate collision checking.
 `map:robot` | TF | Relative position of the robot in the map.
 `/memory/map/fill_waypoint` | Service | Find coordinates and angle from its name.
+`/navigation/pathfinder/find_path` | Service | Tries to find a path between two position, avoiding any obstacle.
 
 # How it works
