@@ -26,7 +26,7 @@ Server name | Type | Function
 --- | --- | ---
 `/drivers/ard_asserv/goto` | Service | [Not used] Asks the asserv to move the robot. This service doesn't tell if it succeeds to move !
 `/drivers/ard_asserv/pose2d` | Service | [Not used] Gives the current robot position returned by the arduino_asserv.
-`/drivers/ard_asserv/goto_action` | Action | Asks the asserv to move the robot. Tell if the robot succeeds to move.
+`/drivers/ard_asserv/goto_action` | Action | Asks the asserv to move the robot. Tells if the robot succeeds to move.
 `/drivers/ard_asserv/management` | Service | Allows to manage the driver and the arduino.
 `/drivers/ard_asserv/emergency_stop` | Service | Tells to the driver to activate or disactivate the emergency_stop.
 `/navigation/collision/warner` | Topic | Tell if there is an obstacle on the current path.
