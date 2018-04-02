@@ -39,7 +39,13 @@ The arduino setup is running over rosserial, you can simply compile and upload t
 The arduino is only connected to a few components and is very easy to wire up :
 - The OLED display is nothing mode than an i2c device, just connect the module to the appropriate 3.3v, GND, SCL and SCK lines.
 - Please see on the arduino sketch which pins are connected to LEDs and wire then up based on these pins.
-- The buttons, bought as an AliExpress module, abre internally configured as a matrix. TODO BUTTONS WIRING IDONTREMEMBER
+- The buttons, bought as an AliExpress module, are internally configured as a matrix.
+
+This is the schematic of the HMI :
+[[/img/utcoupe_hmi-schematic.JPG|HMI schematic]]
+
+And this is the HMI mounted on a breadbord, before robot integration :
+[[/img/utcoupe_hmi-breadboard.JPG|HMI breadboard]]
 
 # Configuration
 The initialization process is "hard-coded" (easy to change but made for a specific workflow). There is no configuration file or variables to change. 
