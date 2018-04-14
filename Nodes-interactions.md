@@ -1,3 +1,5 @@
+[[https://github.com/utcoupe/coupe18/blob/master/doc/software_architecture/simple_links.png|alt=simple_links]]
+
 Message flows categorized (sections to be done):
 - arduinos to ROS
 - sensors drivers and processing
