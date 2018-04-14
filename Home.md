@@ -19,6 +19,9 @@ Here are some general articles that will introduce you to the system: what's the
 - [`hmi`](wiki/arduino_hmi) : used to display a selection interface on a mini-oled screen with selection buttons for selecting the robot strategy and team before the game starts. Also displays the estimated AI score.
 
 ### ROS Nodes
+
+[[https://github.com/utcoupe/coupe18/blob/master/doc/software_architecture/simple_arch.png|alt=simple_arch]]
+
 - **feedback**
     - [`webclient`](wiki/feedback_webclient) : web app that provides an easy way to manually publish on topics or send service/action requests, diagnose topic data and visualize many of the important nodes' elements.
     - [*`rviz`*](wiki/feedback_rviz) : we regularly use RViz, a well-known ROS tool that lets us visualize and debug our system with a real-time or simulated 3D render of the map, robots and virtual elements (collisions zones, waypoints, trajectories...).
