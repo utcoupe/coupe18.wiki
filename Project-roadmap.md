@@ -59,15 +59,15 @@ This page enumerates the main tasks the team needs to develop in order to have a
 - **LiDAR connected and obstacles going to collisions**
 
 #### TODO
-- [ ] Develop enemy_tracker
-    - [ ] Estimates enemy speed!
+- [X] Develop enemy_tracker
+    - [X] Estimates enemy speed!
     - [ ] Connect to collisions, dynamic objects support
 - [x] LiDAR connection
     - [x] lidar_objects tests and setup
     - [x] Collisions connection
-- [ ] Independent object_classifier node, superior nodes integration.
+- [X] Independent object_classifier node, superior nodes integration.
 - [x] Dynamic objects support on collisions
-- [ ] Pathfinder and collisions connected to belt, lidar and map obstacles
+- [X] Pathfinder and collisions connected to belt, lidar and map obstacles
 
 ## 6. Better AI : Team management
 
