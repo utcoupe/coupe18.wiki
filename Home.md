@@ -29,7 +29,6 @@ Here are some general articles that will introduce you to the system: what's the
 - **ai**
     - [`game_status`](wiki/ai_game_status) : node that stores the main system statuses. Can be contacted by a node to start the game or halt the entire system (timer ended, critical failure).
     - [`scheduler`](wiki/ai_scheduler) : this is the robot's AI. Selects which actions to perform, and adapts the next ones in case of problems or errors (enemy blocking the navigation path, node not responding, servo blocked...) by exploing a possibilities tree defined by the user.
-    - [`scripts`](wiki/ai_scripts) : auxilary node of `ai/scheduler`. Lets us execute complex actions that need proper coding and that wouldn't be feasible with a simple action tree in `scheduler`.
     - [`timer`](wiki/ai_timer) : node that keeps track of how much time is left during the game. Publishes a HALT message ai `ai/game_status` to stop all node actions.
 - **memory**
     - [`map`](wiki/memory_map) : a database manager that holds all map walls, elements, waypoints, objects and robot characteristics. Also holds the main robot's containers' state (how many balls in the robot's main container, how many cubes in the tower #3...). Can generate occupancy images with the walls and dangerous objects (used in `navigation/pathfinder`).
