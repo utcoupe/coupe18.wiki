@@ -1,0 +1,1 @@
+La Coupe 2018 est terminée ! L'équipe s'est classée 65ème sur 131 équipes inscrites.
