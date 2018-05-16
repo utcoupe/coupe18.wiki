@@ -13,6 +13,7 @@ memory_definitions and in general the way the system manages how to act if the r
 HMI, game_status, ai_timer.
 ### HMI
 - Find a way to prevent launching a strategy / arming the robot when the 12V is off.
+- Brighter and more visible leds, messages that ask if the 12V is on
 
 ## AI
 ### ai_scheduler
