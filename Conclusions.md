@@ -14,6 +14,7 @@ HMI, game_status, ai_timer.
 ### HMI
 - Find a way to prevent launching a strategy / arming the robot when the 12V is off.
 - Brighter and more visible leds, messages that ask if the 12V is on
+- Wait for nodes that take time to arm (Ax12 scan)
 
 ## AI
 ### ai_scheduler
