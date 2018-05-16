@@ -1,26 +1,47 @@
 # Summary
 The 2018 edition just ended! The team ended up staying at the 65th position with 131 teams participating to the event. Now is the time to wrap up what has worked in the robot's system and what needs to be refactored, improved or re-thought ⚙️.
 
+## General
+- While creating the strategy, make sure it is working for any robot size so the last-minute changes don't lead to a complete refactor or the previous strategies. And try to keep the __robot__ frame at the physical center of the robot, even if it is away from the __odom__ frame. We had to redo the whole strategy on the PR even if we had a working one on the first prototype.
+- Use git tags when a feature is 100% working, so one can quickly troubleshoot if a bug is a software problem or not.
+
 ## Robot management
 memory_definitions and in general the way the system manages how to act if the robot is GR or PR.
 
 ## Game management
 HMI, game_status, ai_timer.
+### HMI
+- Find a way to prevent launching a strategy / arming the robot when the 12V is off.
 
 ## AI
 ### ai_scheduler
 The system AI works for all the basic needs, and does not need to modified if the current features are enough for the next edition. Several features are yet to be implemented though:
 - The tasks can only be executed **one by one**, whether they are services or actions; and the code cannot be easily be modified to support that. A whole new code structure must be thought through if this needs to be supported.
 - The scheduler can wait for a message to be received on a certain topic, but it cannot check if the message has certain attributes set to certain values yet. Can be easily modified.
-- TODO more?
+- Add the possibility to fetch data from topic/service and to reuse it on later calls.
+- Add default timeouts for when action servers are not responding (ex: can't simulate a match with ax12 calls).
+- Rethink the pretty print spammy thingy, and find a way to log infos (not using python print) so we can inspect .ros/logs when the strategy messed up (started from linux service)
 
 ### memory_map
 The map has been useful to store the robots' shapes (used in e.g. `navigation_collisions`), manage navigation waypoints and display RViz markers. It also has all the features needed to transfers objects from certain paths to others, or GET and SET objects attributes. 
 
 However, the link with AI is kinda awkward: if for example the robot takes 8 balls from a container, ai/scheduler should move the map's balls into the robot's container in the map DB.
 
+- The JSON objects are not the right solution for the GET, as the pathfinder (C++) takes so long to parse it, we have disabled the fetching before each goto (nobody modified the objects anyway). It would be nice to add that feature again (but faster), in order to dynamically disable collisions on certain objects.
+  - The objects are mostly rectangles / circles with some properties, those could be passed via ROS messages.
+
 ## Navigation
 navigation_navigator, navigation_pathfinder, navigation_collisions, arduino_asserv.
 
+### navigation_navigator
+- Too strict, no way to move close to an edge because of the pathfinder, no way to return *in the map* when a manual movement (pwm, asserv) moved us into the walls margins (no path).
+   - Add a feature to disable the pathfinder on a goal
+
 ## Sensors & actuators
 processing and recognition namespaces, drivers about all the sensors and actuators.
+
+- Find a way to disable only certain sensors. We had to disable collisions when pushing cubes because the lidar was detecting them, but then we had no detection on the belt sensors for enemy robots.
+   - Feature to toggle on/off belt sensors individually
+   - Feature to toggle on/off lidar
+- Make a dynamic static-frame thingy in rviz so we can quickly align the lidar frame and adjust for the physical offsets.
+- Make the rviz panels for processing_lidar_objects work again, that would have been useful
