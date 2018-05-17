@@ -2,7 +2,7 @@
 The 2018 edition just ended! The team ended up staying at the 65th position with 131 teams participating to the event. Now is the time to wrap up what has worked in the robot's system and what needs to be refactored, improved or re-thought ⚙️.
 
 ## General
-- While creating the strategy, make sure it is working for any robot size so the last-minute changes don't lead to a complete refactor or the previous strategies. And try to keep the __robot__ frame at the physical center of the robot, even if it is away from the __odom__ frame. We had to redo the whole strategy on the PR even if we had a working one on the first prototype.
+- While creating the strategy, make sure it is working for any robot size so the last-minute changes don't lead to a complete refactor or the previous strategies. And try to keep the __robot__ frame at the physical center of the robot, even if it is away from the __odom__ frame. We had to redo the whole strategy on the PR even if we had a working one on the first prototype (see the `navigation_navigator` section).
 - Use git tags when a feature is 100% working, so one can quickly troubleshoot if a bug is a software problem or not.
 - Please don't be shy to use loginfo / logwarning instead of debug. Crucial infos that could lead to horrible bugs shouldn't be in debug mode (looking at you, pathfinder's 20 seconds to find a path). If we reduce the spam of the scheduler, all should be fine.
 
@@ -10,7 +10,8 @@ The 2018 edition just ended! The team ended up staying at the 65th position with
 memory_definitions and in general the way the system manages how to act if the robot is GR or PR.
 
 ## Game management
-HMI, game_status, ai_timer.
+### game_status & game_timer
+
 ### HMI
 - Find a way to prevent launching a strategy / arming the robot when the 12V is off.
 - Brighter and more visible leds, messages that ask if the 12V is on
@@ -26,19 +27,22 @@ The system AI works for all the basic needs, and does not need to modified if th
 - Rethink the pretty print spammy thingy, and find a way to log infos (not using python print) so we can inspect .ros/logs when the strategy messed up (started from linux service)
 
 ### memory_map
-The map has been useful to store the robots' shapes (used in e.g. `navigation_collisions`), manage navigation waypoints and display RViz markers. It also has all the features needed to transfers objects from certain paths to others, or GET and SET objects attributes. 
-
-However, the link with AI is kinda awkward: if for example the robot takes 8 balls from a container, ai/scheduler should move the map's balls into the robot's container in the map DB.
-
+- The link with AI is kinda awkward: if for example the robot takes 8 balls from a container, ai/scheduler should move the map's balls into the robot's container in the map DB.
 - The JSON objects are not the right solution for the GET, as the pathfinder (C++) takes so long to parse it, we have disabled the fetching before each goto (nobody modified the objects anyway). It would be nice to add that feature again (but faster), in order to dynamically disable collisions on certain objects.
   - The objects are mostly rectangles / circles with some properties, those could be passed via ROS messages.
 
 ## Navigation
-navigation_navigator, navigation_pathfinder, navigation_collisions, arduino_asserv.
-
 ### navigation_navigator
-- Too strict, no way to move close to an edge because of the pathfinder, no way to return *in the map* when a manual movement (pwm, asserv) moved us into the walls margins (no path).
+Too strict. 
+- No way to move close to an edge because of the pathfinder, no way to return *in the map* when a manual movement (pwm, asserv) moved us into the walls margins (no path).
    - Add a feature to disable the pathfinder on a goal
+- Navigator must handle ROS frames for managing both the robot's pos and the destination pos. E.g. when filling up the AI strategy (see `general` section), give the dest position for the center of the robot (or any other robot feature such as a gripper), and not the wheel's axis (this could change between robot versions).
+
+### navigation_pathfinder
+
+### navigation_collisions
+
+### arduino_asserv
 
 ## Sensors & actuators
 processing and recognition namespaces, drivers about all the sensors and actuators.
