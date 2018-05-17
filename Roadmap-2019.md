@@ -67,6 +67,7 @@
 - [ ] Smart PWM : pwm until we are no longer moving (to hug a wall)
 - [ ] Simulation: pwm, blocking against a wall
 - [ ] Set pos only on x or y or a when hugging a wall
+- [ ] If pathfinder start or end pos is invalid, no need for the navigator to try again the same thing
 
 ## 5. Smart sensors
 - [ ] belt_interpreter can disable individual sensors at any time
