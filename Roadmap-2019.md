@@ -9,23 +9,23 @@
 - [ ] Scheduler logs
     - [ ] Sent a goal, received a response, waiting for something
     - [ ] No more pretty print : brief logs on last, current and maybe next action
-- [ ] Small timer logs every 20s
-- [ ] No more timer spam
-- [ ] Movement chain
-    - [ ] Navigator
+- [x] Small timer logs every 20s
+- [x] No more timer spam
+- [x] Movement chain
+    - [x] Navigator
       - received / finished goal
       - better logs on replanning
       - reasons for stop or goal cancel
-    - [ ] Pathfinder
+    - [x] Pathfinder
       - received / finished request
       - infos on path
       - time taken
       - error when no path
       - error when image too big
-    - [ ] Asserv
+    - [x] Asserv
       - received / finished goal
       - margins used
-    - [ ] Collision
+    - [x] Collision
       - less spammy
 - [ ] Actuator chain
     - [ ] Dispatcher
