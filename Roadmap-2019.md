@@ -10,6 +10,7 @@
     - [ ] Sent a goal, received a response, waiting for something
     - [ ] No more pretty print : brief logs on last, current and maybe next action
 - [ ] Small timer logs every 20s
+- [ ] No more timer spam
 - [ ] Movement chain
     - [ ] Navigator
       - received / finished goal
