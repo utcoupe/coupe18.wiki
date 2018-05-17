@@ -5,6 +5,7 @@ The 2018 edition just ended! The team ended up staying at the 65th position with
 - While creating the strategy, make sure it is working for any robot size so the last-minute changes don't lead to a complete refactor or the previous strategies. And try to keep the __robot__ frame at the physical center of the robot, even if it is away from the __odom__ frame. We had to redo the whole strategy on the PR even if we had a working one on the first prototype (see the `navigation_navigator` section).
 - Use git tags when a feature is 100% working, so one can quickly troubleshoot if a bug is a software problem or not.
 - Please don't be shy to use loginfo / logwarning instead of debug. Crucial infos that could lead to horrible bugs shouldn't be in debug mode (looking at you, pathfinder's 20 seconds to find a path). If we reduce the spam of the scheduler, all should be fine.
+- Use rviz at its maximum, it is VERY useful when testing on a rush.
 - **Follow** the Project Roadmap if it exists! Many of these problems could have been avoided as they were written in the roadmap. Anyone can change it if and when it is needed, but a team needs organization.
 
 ## Robot management
@@ -12,18 +13,26 @@ memory_definitions and in general the way the system manages how to act if the r
 
 ## Game management
 ### game_status & game_timer
-//nothing yet.
+
+- Make the **arm** step a blocking process instead of a topic publish
+   - Wait for AX-12 to scan the motors
+   - Run a test movement on each actuator
+
+- Add a status for the robot to move out of the way to remove props used to position it
 
 ### arduino_hmi
-- Find a way to prevent launching a strategy / arming the robot when the 12V is off.
-- Brighter and more visible leds, messages that ask if the 12V is on
-- Wait for nodes that take time to arm (Ax12 scan)
+- Prevent launching a strategy or arming the robot when the 12V is off
+- Brighter and more visible LEDs, messages that ask if the 12V is on
+- Label buttons
+- Wait some seconds after the jack is plugged in before listening for the *pulled* event, so no surprise when plugging it late
+- Indication on which team we chose during the following screens (ex: green / orange background)
 
 ## AI
 ### ai_scheduler
 - The tasks can only be executed **one by one**, whether they are services or actions; and the code cannot be easily be modified to support that. A whole new code structure must be thought through if this needs to be supported.
 - The scheduler can wait for a message to be received on a certain topic, but it cannot check if the message has certain attributes set to certain values yet. Can be easily modified.
-- Add the possibility to fetch data from topic/service and to reuse it on later calls.
+- For an action to be successful, the response message is checked for [a specific bool variable](https://github.com/utcoupe/coupe18/blob/1976df6647b2e4c2bd52d4e13c5adaf94a5d34bd/ros_ws/src/ai_scheduler/src/ai/tasks/order.py#L56) with specific names. Find a better way.
+- Add the possibility to fetch data from topic/service and to reuse it on later calls (ex: fetch pos of nearest cube, then send a message to actuators with this pos).
 - Add default timeouts for when action servers are not responding (ex: can't simulate a match with ax12 calls).
 - Rethink the pretty print spammy thingy, and find a way to log infos (not using python print) so we can inspect .ros/logs when the strategy messed up (started from linux service)
     - => Don't print the full tree each time, only print one line when actions start and finish.
@@ -39,19 +48,26 @@ Too strict.
 - No way to move close to an edge because of the pathfinder, no way to return *in the map* when a manual movement (pwm, asserv) moved us into the walls margins (no path).
    - Add a feature to disable the pathfinder on a goal
 - Navigator must handle ROS frames for managing both the robot's pos and the destination pos. E.g. when filling up the AI strategy (see `general` section), give the dest position for the center of the robot (or any other robot feature such as a gripper), and not the wheel's axis (this could change between robot versions).
+- Highlight objects in rviz that prevent us to go to a goal
+- rviz visual indication that the pathfinder found no path
 
 ### navigation_pathfinder
-//nothing yet.
+- Put a warning when the images are too big
+- More loginfo on time taken, number of points in path
+- Logerror when no path found
 
 ### navigation_collisions
 - Could be remade in C++ for performance boosts.
 - Let us enable/disable certain sensor sources (lidar and/or belt), see `sensors workflow` section. Easy to add.
+- Highlight objects that block us in rviz
 
 ### arduino_asserv
 - Let the system control the max speed dynamically (for approaching an object slowly) and adapt navigation_navigator.
+- *Smart PWM* : pwm until we are no longer moving (to hug a wall)
+- Simulation: pwm, blocking against a wall
 
 ## Actuators workflow
-//Nothing yet.
+- On arm, do a test movement on all actuators
 
 ## Sensors workflow
 Processing and recognition namespaces, drivers about all the sensors and actuators.
