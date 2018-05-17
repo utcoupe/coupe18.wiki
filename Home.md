@@ -2,7 +2,7 @@ Welcome to coupe18's wiki! Here you'll find all the documentation you need to un
 
 You'll first find general articles on how the system is organized. Below are also a summary of all the wiki pages related to all the system's nodes. Happy reading! 📚
 
-*NOTE: The 2018 edition ended ! See notable conclusions and a comprehensive list of what needs to be improved on the [[Conclusion]] page.*
+**NOTE: The 2018 edition ended ! See notable conclusions and a comprehensive list of what needs to be improved on the [[Conclusion]] page.**
 
 # General architecture
 Here are some general articles that will introduce you to the system: what's the main philosophy that drives its architecture, how the nodes are organized, etc. Here is your homework, which is best to read with the set order:
