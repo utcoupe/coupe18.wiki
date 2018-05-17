@@ -27,7 +27,6 @@
       - margins used
     - [ ] Collision
       - less spammy
-      - log when collision inside robot
 - [ ] Actuator chain
     - [ ] Dispatcher
       - received / finished goal
