@@ -77,3 +77,4 @@ Processing and recognition namespaces, drivers about all the sensors and actuato
    - Feature to toggle on/off lidar
 - Make a dynamic static-frame thingy in rviz so we can quickly align the lidar frame and adjust for the physical offsets.
 - Make the rviz panels for processing_lidar_objects work again, that would have been useful.
+- Objects classifier has to classify as map when the obstacle is in the robot
