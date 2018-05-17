@@ -5,7 +5,7 @@ The 2018 edition just ended! The team ended up staying at the 65th position with
 - While creating the strategy, make sure it is working for any robot size so the last-minute changes don't lead to a complete refactor or the previous strategies. And try to keep the __robot__ frame at the physical center of the robot, even if it is away from the __odom__ frame. We had to redo the whole strategy on the PR even if we had a working one on the first prototype (see the `navigation_navigator` section).
 - Use git tags when a feature is 100% working, so one can quickly troubleshoot if a bug is a software problem or not.
 - Please don't be shy to use loginfo / logwarning instead of debug. Crucial infos that could lead to horrible bugs shouldn't be in debug mode (looking at you, pathfinder's 20 seconds to find a path). If we reduce the spam of the scheduler, all should be fine.
-- **Follow** the Project Roadmap if it exists! Many of these problems could have been avoided as they were written in the roadmap.
+- **Follow** the Project Roadmap if it exists! Many of these problems could have been avoided as they were written in the roadmap. Anyone change it if and when it is needed, but a team needs organization.
 
 ## Robot management
 memory_definitions and in general the way the system manages how to act if the robot is GR or PR.
