@@ -27,12 +27,12 @@
       - margins used
     - [x] Collision
       - less spammy
-- [ ] Actuator chain
-    - [ ] Dispatcher
+- [x] Actuator chain
+    - [x] Dispatcher
       - received / finished goal
       - timeout used
       - type of actuators
-    - [ ] AX12
+    - [x] AX12
       - received / finished goal
       - success on read / write to registers
 - [ ] Sensor chain
