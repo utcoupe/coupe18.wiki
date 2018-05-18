@@ -35,8 +35,8 @@
     - [x] AX12
       - received / finished goal
       - success on read / write to registers
-- [ ] Sensor chain
-    - [ ] Belt interpreter
+- [x] Sensor chain
+    - [x] Belt interpreter
       - Error when sensors not working (same bad value for a while)
 
 
