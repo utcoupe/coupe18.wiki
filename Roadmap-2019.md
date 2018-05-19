@@ -6,9 +6,9 @@
 - **As many debug logs will now be info, we can add finer debug logs**
 - **The next points are to be added as info or error logs, not debug**
 
-- [ ] Scheduler logs
-    - [ ] Sent a goal, received a response, waiting for something
-    - [ ] No more pretty print : brief logs on last, current and maybe next action
+- [x] Scheduler logs
+    - [x] Sent a goal, received a response, waiting for something
+    - [x] No more pretty print : brief logs on last, current and maybe next action
 - [x] Small timer logs every 20s
 - [x] No more timer spam
 - [x] Movement chain
