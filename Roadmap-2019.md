@@ -57,6 +57,7 @@
 - [ ] Check for variables in received data
 - [ ] Use part of received data in later calls
 - [ ] Improve the detection of successful actions
+    - [ ] Orders have a new XML tag that lets us define when the order will be successful (e.g. set the name of the success variable, and possibility to check for other variable values).
 - [ ] Default timeout for when action servers are not responding
 
 ## 4. Navigate to the moon
