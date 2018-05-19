@@ -1,10 +1,12 @@
 # Roadmap for coupe19 (*draft*)
 
-## 1. Upgrade those logs
+## ~1. Upgrade those logs~
 
 - **Nice logs (INFO) that trace everything that appends while on the goal chains, without spamming**
 - **As many debug logs will now be info, we can add finer debug logs**
 - **The next points are to be added as info or error logs, not debug**
+
+**DONE!~**
 
 - [x] Scheduler logs
     - [x] Sent a goal, received a response, waiting for something
