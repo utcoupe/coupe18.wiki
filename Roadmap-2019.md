@@ -51,6 +51,7 @@
 - [ ] Panel to tweak the *laser* static tf frame and see results in live
 - [ ] collisions : Highlight obstacles that are stopping us
 - [ ] navigation / pathfinder : Highlight obstacles that are blocking us
+- [ ] navigation : Add go backward to navigation marker
 - [ ] pathfinder : Display the path or the fact that no path was found
 
 ## 3. Schedule the future
