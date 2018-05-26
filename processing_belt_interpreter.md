@@ -4,13 +4,13 @@ This package is used to convert raw data from the range sensors on the *belt* (T
 ToF sensors detect in a cone in front of them :
 
 
-<p align="center"><img src="img/belt_interpreter.png" height="250px" alt="Sensor properties" style="margin:auto"/></p>
+<p align="center"><img src="img/belt_interpreter.png" height="250px" alt="Rectangle approximation" style="margin:auto"/></p>
 
-The detection zone (orange) that should be a circle arc with a thickness is approximated by a rectangle for simplicity in further processing :
+When detecting something, the detection zone (orange) that should be a circle arc with a thickness is approximated by a rectangle for simplicity in further processing :
 
 <p align="center"><img src="img/belt_interpreter_2.png" height="250px" alt="Sensor properties" style="margin:auto"/></p>
 
-The node is publishes static transforms of the sensors relative to the robot. These transforms, along with the properties of the sensors, are defined in a configuration file.
+The node publishes static transforms of the sensors relative to the robot. These transforms, along with the properties of the sensors, are defined in a configuration file.
 
 All the rectangles are published relative to the static frame of its sensor, so the `angle` property of the message is always zero.
 
@@ -23,37 +23,42 @@ All the rectangles are published relative to the static frame of its sensor, so 
     - Only transforms data, classifier is a new package
 
 # Configuration
-A `belt.xml` definition file is necessary. All the sensors and their positions are defined here, as well as the general precision and angle uncertainty of the sensors.
+A `belt.xml` definition file is necessary in the [[memory_definitions]] package. All the sensors and their positions are defined here, as well as the general precision and angle uncertainty of the sensors.
 
 The structure is as follows :
 ```xml
 <belt>
   <params>
-    <max_range>2</max_range> <!-- meters -->
-    <angle>0.44</angle> <!-- rad -->
-    <precision>0.05</precision> <!-- percents -->
+    <param type="pololu">
+      <max_range>2</max_range> <!-- meters -->
+      <angle>0.44</angle> <!-- rad -->
+      <precision>0.05</precision> <!-- percents -->
+      <scale_responsive>1</scale_responsive> <!-- boolean : responds to scaling after computation or not -->
+    </param>
   </params>
   <sensors>
-    <sensor id="sensor1"> <!-- x, y in meters, a in rad -->
+    <sensor id="sensor1" type="polulu"> <!-- x, y in meters, a in rad -->
       <x>0.1</x>
       <y>0.15</y>
       <a>0.2</a>
     </sensor>
-    <sensor id="sensor2"> <!-- x, y in meters, a in rad -->
+    <sensor id="sensor2" type="polulu"> <!-- x, y in meters, a in rad -->
       <x>0.1</x>
       <y>-0.15</y>
       <a>-0.2</a>
-    </sensor>
-    <sensor id="sensor_tera1"> <!-- x, y in meters, a in rad -->
-      <x>0</x>
-      <y>0</y>
-      <a>0</a>
     </sensor>
   </sensors>
 </belt>
 ```
 
-The x, y and angle are relative to the position of the robot's tf frame. The max range is used to ignore ranges that are greater than this value.
+Multiple sensor types can be defined in the `params` section. For each one are specified :
+- **`max_range`**: If the detected range is greater than this, it is ignored.
+- **`angle`**: The full cone angle.
+- **`precision`**: The precision of the range detection, as a percentage of the range (further detections are less precise).
+- **`scale_responsive`**: 0 or 1. If 1, the sensors of this type can be affected by scaling, which means the rectangle can be scaled down (or up) by [dynamic reconfigure](http://wiki.ros.org/dynamic_reconfigure). This is useful to reduce the size of far obstacles for sensors with a large cone. This can be disabled for the teraranger because its cone is very small, and scaling its rectangles would lead to very small obstacles.
+
+In the `sensors` section, all the sensors that are on the robot are listed, with their type and position relative to the robot's tf frame.
+
 
 # Communication
 ### Servers
