@@ -1,7 +1,14 @@
 # Description
-This package is used to convert raw data from the range sensors on the belt to rectangles that takes into account the angle uncertainty and the range precision.The shape that should be a circle arc with a thickness is approximated by a rectangle for simplicity in further processing.
+This package is used to convert raw data from the range sensors on the *belt* (ToF sensors on the robot's walls) to rectangles that takes into account the angle uncertainty and the range precision.
 
-The node is responsible for publishing static transforms of the sensors relative to the robot.
+![Sensor properties](img/belt_interpreter.png)
+
+
+The shape that should be a circle arc with a thickness is approximated by a rectangle for simplicity in further processing.
+
+The node is publishes static transforms of the sensors relative to the robot. These transforms, along with the properties of the sensors, are defined in a configuration file.
+
+
 
 #### Authors and versions
 - **v1.0 (A17) : @milesial**
@@ -52,7 +59,7 @@ Server name | Type | Function
 Server name | Type | Function
 --- | --- | ---
 `/drivers/ard_others/belt_ranges` | Topic | The node listens for raw data and stores it on a stack before processing it.
-`/memory/definitions/get` | Service | The node fetches its definition file via the definitions package.
+`/memory/definitions/get` | Service | The node fetches its definition file via the definitions package.
 
 # Running the package
 `rosrun processing_belt_interpreter belt_interpreter_node.py`
