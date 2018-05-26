@@ -14,6 +14,8 @@ The node publishes static transforms of the sensors relative to the robot. These
 
 All the rectangles are published relative to the static frame of its sensor, so the `angle` property of the message is always zero.
 
+If the node received a bad data for some times on a sensor, it will use the last good data received. This helps smooth out spikes of bad data.
+
 
 
 #### Authors and versions
@@ -76,4 +78,4 @@ Server name | Type | Function
 `rosrun processing_belt_interpreter belt_interpreter_node.py`
 
 # How it works
-The node uses maths and algorithms.
+In order to try to publish data as batches with all sensors in a batch, the node publishes all processed rectangles when it receives data for a sensor it already processed (excluding the teraranger which has a much higher frequency). It uses a watchdog to make sure the data is published at a fixed rate.
