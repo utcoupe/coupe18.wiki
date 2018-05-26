@@ -6,12 +6,13 @@ ToF sensors detect in a cone in front of them :
 
 <p align="center"><img src="img/belt_interpreter.png" height="250px" alt="Sensor properties" style="margin:auto"/></p>
 
-The shape that should be a circle arc with a thickness is approximated by a rectangle for simplicity in further processing.
+The detection zone (orange) that should be a circle arc with a thickness is approximated by a rectangle for simplicity in further processing :
 
 <p align="center"><img src="img/belt_interpreter_2.png" height="250px" alt="Sensor properties" style="margin:auto"/></p>
 
-
 The node is publishes static transforms of the sensors relative to the robot. These transforms, along with the properties of the sensors, are defined in a configuration file.
+
+All the rectangles are published relative to the static frame of its sensor, so the `angle` property of the message is always zero.
 
 
 
