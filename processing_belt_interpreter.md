@@ -66,7 +66,7 @@ In the `sensors` section, all the sensors that are on the robot are listed, with
 ### Servers
 Server name | Type | Function
 --- | --- | ---
-`/processing/belt_interpreter/rect` | Topic | The processed rectangles in the frame of each sensor are published here as a list. Each sensor appears only one time in the list.
+`/processing/belt_interpreter/rects` | Topic | The processed rectangles in the frame of each sensor are published here as a list. Each sensor appears only one time in the list.
 
 ### Clients and subscriptions
 Server name | Type | Function
