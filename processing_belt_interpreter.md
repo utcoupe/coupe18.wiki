@@ -1,11 +1,11 @@
 # Description
 This package is used to convert raw data from the range sensors on the *belt* (ToF sensors on the robot's walls) to rectangles that takes into account the angle uncertainty and the range precision.
 
-<img src="img/belt_interpreter.png" width="250px" alt="Sensor properties"/>
+<img src="img/belt_interpreter.png" height="250px" alt="Sensor properties" style="margin:auto"/>
 
 The shape that should be a circle arc with a thickness is approximated by a rectangle for simplicity in further processing.
 
-<img src="img/belt_interpreter_2.png" width="250px" alt="Sensor properties"/>
+<img src="img/belt_interpreter_2.png" height="250px" alt="Sensor properties" style="margin:auto"/>
 
 The node is publishes static transforms of the sensors relative to the robot. These transforms, along with the properties of the sensors, are defined in a configuration file.
 
