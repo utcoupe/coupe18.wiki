@@ -1,8 +1,11 @@
 # Description
-This package is used to convert raw data from the range sensors on the *belt* (ToF sensors on the robot's walls) to rectangles that takes into account the angle uncertainty and the range precision.
+This package is used to convert raw data from the range sensors to rectangles.
+
+The **input** ranges come from the ToF sensors on the *belt*, thanks to [[drivers_ard_others]].
+
+The **output** detection zones take into account the angle uncertainty and the range precision of the sensors.
 
 ToF sensors detect in a cone in front of them :
-
 
 <p align="center"><img src="img/belt_interpreter.png" height="250px" alt="Rectangle approximation" style="margin:auto"/></p>
 
@@ -12,9 +15,9 @@ When detecting something, the detection zone (orange) that should be a circle ar
 
 The node publishes static transforms of the sensors relative to the robot. These transforms, along with the properties of the sensors, are defined in a configuration file.
 
-All the rectangles are published relative to the static frame of its sensor, so the `angle` property of the message is always zero.
+All the rectangles are published relative to the static frames of the sensors, so the `angle` property of the message is always zero.
 
-If the node received a bad data for some times on a sensor, it will use the last good data received. This helps smooth out spikes of bad data.
+If the node received a bad data on a sensor, it will use the last good data received for some times. This helps smooth out spikes of bad data.
 
 
 
