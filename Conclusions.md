@@ -38,6 +38,7 @@ The 2018 edition just ended! The team ended up staying at the 65th position with
 - The link with AI is kinda awkward: if for example the robot takes 8 balls from a container, ai/scheduler should move the map's balls into the robot's container in the map DB.
 - The JSON objects are not the right solution for the GET, as the pathfinder (C++) takes so long to parse it, we have disabled the fetching before each goto (nobody modified the objects anyway). It would be nice to add that feature again (but faster), in order to dynamically disable collisions on certain objects.
   - The objects are mostly rectangles / circles with some properties, those could be passed via ROS messages.
+- Just abandon the map ?! Seriously it stores 90% of useless information... A reactive system with internal storage of data depending on nodes which are interested seems to be more easy to use...
 
 ## Navigation
 ### navigation_navigator
