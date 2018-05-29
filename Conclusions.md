@@ -15,7 +15,7 @@ The 2018 edition just ended! The team ended up staying at the 65th position with
    - Wait for AX-12 to scan the motors
    - Run a test movement on each actuator
 
-- Add a status for the robot to move out of the way to remove props used to position it
+- Add a status for the robot to move out of the way to remove holds used to position it
 
 ### arduino_hmi
 - Prevent launching a strategy or arming the robot when the 12V is off
