@@ -1,5 +1,5 @@
 # Summary
-The 2018 edition just ended! The team ended up staying at the 65th position with 131 teams participating to the event. Now is the time to wrap up what has worked in the robot's system and what needs to be refactored, improved or re-thought ⚙️.
+The 2018 edition just ended! The team ended up staying at the 65th position with 133 teams participating to the event. Now is the time to wrap up what has worked in the robot's system and what needs to be refactored, improved or re-thought ⚙️.
 
 ## General
 - While creating the strategy, make sure it is working for any robot size so the last-minute changes don't lead to a complete refactor or the previous strategies. And try to keep the __robot__ frame at the physical center of the robot, even if it is away from the __odom__ frame. We had to redo the whole strategy on the PR even if we had a working one on the first prototype (see the `navigation_navigator` section).
