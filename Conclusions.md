@@ -22,6 +22,7 @@ The 2018 edition just ended! The team ended up staying at the 65th position with
 - Label buttons
 - Wait some seconds after the jack is plugged in before listening for the *pulled* event, so no surprise when plugging it late
 - Indication on which team we chose during the following screens (ex: green / orange background)
+- Connect all the HMI stuff directly to the Raspberry Pi, because we have more pins available, no serial communication problems and no rosserial
 
 ## AI
 ### ai_scheduler
