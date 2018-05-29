@@ -80,3 +80,49 @@ Processing and recognition namespaces, drivers about all the sensors and actuato
 - Make a dynamic static-frame thingy in rviz so we can quickly align the lidar frame and adjust for the physical offsets.
 - Make the rviz panels for processing_lidar_objects work again, that would have been useful.
 - Objects classifier has to classify as map when the obstacle is in the robot
+
+## Software architecture
+We do a lot of badass things, but I think the whole architecture is far too complicated for the cup ! We manage a lot of things that never happens and we do not manage a lot of problematic things that really happen !
+My advice is to make the architecture evolve, as a 2.0 version instead of improving it as a 1.1 version. Keep things simpler so we do not need 2 hours during the cup to debug a shitty small thing in the corner of the system 😛 
+
+## Robot communication
+- No communication between the robot this year
+  - it works pretty good, but the two robots do not do a lot of actions, so...
+  - collision avoidance system ok, so no worry about a collision between robots
+  - system could be improved with a little communication (position for instance) but not a priority
+- During the cup, all tests have been made connecting to the robot through Ethernet cable
+  - quite annoying to do tests (cable vs robot) but Rviz worked and no communication problems !
+  - not the best solution because only 1 person per robot...
+  - maybe think to improve tests with Ethernet connected (removable mast on top of robot, winding mechanism, ...)
+  - no WiFi at the cup is life !
+  - not the best solution for git repositories, in order to sync the robots and the computers we create local servers everywhere (robot, personnel computer), no the best idea but no choice...
+
+## Electronics
+
+Why an electronics section in the software conclusions ? Just because it's easier to have a single place where all the stuff is written :)
+
+### Platform
+- The Raspberry Pi is powerful enough to manage all the ROS system
+==>no need to change for better boards
+- Rosserial limitation to use Arduino Mega or ESP is quit annoying, a Mega takes a lot of place ! (and the ESP Mini has not enough GPIO)
+==> for next year, try to port some code using the bigger ESP or the Teensy boards
+- All the cables have been changed this year to use crimped connectors (to avoid multiple short-circuit), the platform is more badass, but not really better...
+==> no miracle solution but we had a lot of crimped connectors broken (maybe 5 or 10% of all cables) and it's quite hard to see it, specially during the competition...
+==> crimped connectors are, in my mind, much more better than standard pins
+
+### HMI
+
+Oh the wonderful HMI <3 This shit made me crazy more than once during the whole year, even if at the cup we had a lot of troubles with it... BUT ! I'm convinced this way to launch the robot is the good solution ! No SSH, no connection, just power off the robot, select all your stuff and banzai !
+For next year, improve the concept !
+- Do not use a dedicated board, connect the HMI directly to the Raspberry Pi
+- Use better buttons !
+- Larger screen ?
+- Integration on small robot was not really good, but on the big one, it's fucking amazing !
+- More important : electronics should be reliable (1 robot has not been launched during a match because the buttons were disconnected...)
+
+### Asserv board
+
+- Problems on small robot because too many ticks by the odometry wheels (robot to fast)
+==> change the board, using a board with a hardware counter (quadrature 
+==> ask the UTT their boards because they use the same controller for small robot motors and all is integrated
+- Try to move to a new base for the big robot ? (not mandatory, for now it's working and I think it's powerful enough)
