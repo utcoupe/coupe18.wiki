@@ -14,8 +14,7 @@ The 2018 edition just ended! The team ended up staying at the 65th position with
 - Make the **arm** step a blocking process instead of a topic publish
    - Wait for AX-12 to scan the motors
    - Run a test movement on each actuator
-
-- Add a status for the robot to move out of the way to remove holds used to position it
+   - Make the robot move in order to remove the "cale (système pour avoir la position exacte du robot à l'état initial)" and go back to it's initial position
 
 ### arduino_hmi
 - Prevent launching a strategy or arming the robot when the 12V is off
