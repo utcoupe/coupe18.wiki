@@ -8,9 +8,6 @@ The 2018 edition just ended! The team ended up staying at the 65th position with
 - Use rviz at its maximum, it is VERY useful when testing on a rush.
 - **Follow** the Project Roadmap if it exists! Many of these problems could have been avoided as they were written in the roadmap. Anyone can change it if and when it is needed, but a team needs organization.
 
-## Robot management
-memory_definitions and in general the way the system manages how to act if the robot is GR or PR.
-
 ## Game management
 ### game_status & game_timer
 
