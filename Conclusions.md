@@ -69,6 +69,9 @@ Too strict.
 ## Actuators workflow
 - On arm, do a test movement on all actuators
 
+## arduino_others
+- Add to `generate_arduino.sh` the generate roslib step (rosserial)
+
 ## Sensors workflow
 Processing and recognition namespaces, drivers about all the sensors and actuators.
 
