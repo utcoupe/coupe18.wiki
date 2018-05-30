@@ -118,7 +118,7 @@ Oh the wonderful HMI <3 This shit made me crazy more than once during the whole 
 For next year, improve the concept !
 - Do not use a dedicated board, connect the HMI directly to the Raspberry Pi
 - Use better buttons !
-- Larger screen ?
+- Larger screen ? ==> https://goo.gl/fqi7c7
 - Integration on small robot was not really good, but on the big one, it's fucking amazing !
 - More important : electronics should be reliable (1 robot has not been launched during a match because the buttons were disconnected...)
 
