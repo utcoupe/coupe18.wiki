@@ -84,6 +84,7 @@ Processing and recognition namespaces, drivers about all the sensors and actuato
 ## Software architecture
 We do a lot of badass things, but I think the whole architecture is far too complicated for the cup ! We manage a lot of things that never happens and we do not manage a lot of problematic things that really happen !
 My advice is to make the architecture evolve, as a 2.0 version instead of improving it as a 1.1 version. Keep things simpler so we do not need 2 hours during the cup to debug a shitty small thing in the corner of the system 😛 
+==> Please, give exact solutions then :stuck_out_tongue: 
 
 ## Robot communication
 - No communication between the robot this year
@@ -109,6 +110,7 @@ Why an electronics section in the software conclusions ? Just because it's easie
 - All the cables have been changed this year to use crimped connectors (to avoid multiple short-circuit), the platform is more badass, but not really better...
 ==> no miracle solution but we had a lot of crimped connectors broken (maybe 5 or 10% of all cables) and it's quite hard to see it, specially during the competition...
 ==> crimped connectors are, in my mind, much more better than standard pins
+==> Manufacturing distribution boards can be a solution to order and connection problems
 
 ### HMI
 
@@ -119,6 +121,8 @@ For next year, improve the concept !
 - Larger screen ?
 - Integration on small robot was not really good, but on the big one, it's fucking amazing !
 - More important : electronics should be reliable (1 robot has not been launched during a match because the buttons were disconnected...)
+
+==> Manufacture our own final PCB! 
 
 ### Asserv board
 
