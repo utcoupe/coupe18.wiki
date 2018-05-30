@@ -96,7 +96,7 @@ My advice is to make the architecture evolve, as a 2.0 version instead of improv
   - not the best solution because only 1 person per robot...
   - maybe think to improve tests with Ethernet connected (removable mast on top of robot, winding mechanism, ...)
   - no WiFi at the cup is life !
-  - not the best solution for git repositories, in order to sync the robots and the computers we create local servers everywhere (robot, personnel computer), no the best idea but no choice...
+  - not the best solution for git repositories, in order to sync the robots and the computers we create local servers everywhere (robot, personnel computer), no the best idea but no choice... (==> consider simple FTP ? Just laying down ideas.. ^^)
 
 ## Electronics
 
