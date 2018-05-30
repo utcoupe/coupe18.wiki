@@ -96,7 +96,10 @@ My advice is to make the architecture evolve, as a 2.0 version instead of improv
   - not the best solution because only 1 person per robot...
   - maybe think to improve tests with Ethernet connected (removable mast on top of robot, winding mechanism, ...)
   - no WiFi at the cup is life !
-  - not the best solution for git repositories, in order to sync the robots and the computers we create local servers everywhere (robot, personnel computer), no the best idea but no choice... (==> consider simple FTP ? Just laying down ideas.. ^^)
+  - not the best solution for git repositories, in order to sync the robots and the computers we create local servers everywhere (robot, personnel computer), not the best idea but no choice... Possible solutions:
+    - Keep the _n_ git servers and make a super clear tutorial for newcomers...
+    - Robots connect to an internet-enabled wifi network at Compiègne and no more servers, use FTP at the competition
+    - consider simple FTP everywhere from any PC to the robots: no commits made on the robots themselves, but way simpler system.
 
 ## Electronics
 
