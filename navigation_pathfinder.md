@@ -30,9 +30,9 @@ Server name | Type | Function
 
 The pathfinder uses an (simplified) algorithm of shortest path with a unique origin, also known as BFS (Breadth First Search), as well as A* and Djikstra if we consider that the weight (move cost) is a positive constant.
 
-Dans notre cas, le graphe est un tableau de 2 dimensions où une case contient l'information si elle peut être traversée. Les transitions ou arcs sont les cases voisines dans une direction (par exemple N,S,E,W) et comme nous n'avons pas de pondération on considère que celle-ci vaut 1.
+In our case, the graph is a 2D array, where a case contain information whether it can be crossed. Transitions or arcs are the neighbors cases in a direction (for example N,S,E,W) and because we haven't any specific weight, its value is considered as 1.
 
-![Move directions](https://github.com/utcoupe/coupe18/raw/wiki/ressources/navigation_pathfinder/img/direction_deplacements.png)
+![Move directions](https://github.com/utcoupe/coupe18/raw/wiki/ressources/navigation_pathfinder/img/direction_deplacements.png) 
 
 Dans un autre tableau de même taille on indique si une case a déjà été visitée et sa distance par rapport au point de départ; celui-ci est donc initialisé avec aucune case visitée.
 
