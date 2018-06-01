@@ -1,5 +1,5 @@
 # Description
-C'est un programme qui détermine le plus court chemin entre deux postions, en évitant les obstacles. Il doit être efficace pour ne pas attendre trop longtemps sa réponse.
+This program determines the shortest path between two positions, avoiding obstacles. He needs to be efficient to not wait too long for its response.
 
 #### Authors and versions
 - **v0.0.0 (A17) @Mindstan**
@@ -16,6 +16,7 @@ This program loads the static obstacles (in our case the table shape) from an im
 Server name | Type | Function
 --- | --- | ---
 `/navigation/pathfinder/find_path` | Service | Tries to find a path between given start and end positions. If it succeeds, it returns the smooth path. Else `success` value is `false`.
+`PathfinderNodeConfig` | DynParam | Use it to enable and specify an output image in order to debug, and to edit the safety margin.
 ### Clients and subscribtions
 Server name | Type | Function
 --- | --- | ---
