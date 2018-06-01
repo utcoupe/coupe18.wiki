@@ -20,7 +20,7 @@ Server name | Type | Function
 Server name | Type | Function
 --- | --- | ---
 `/processing/objects_classifier/objects` | Topic | Publishes rectangles, circles and segments representing obstacles seen by all captors.
-`/memory/map/get_objects` | Services | Publishes static or known obstacles.
+`/memory/map/get_objects` | Service | Publishes static or known obstacles.
 
 # How it works
 
