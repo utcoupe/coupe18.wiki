@@ -19,8 +19,8 @@ Server name | Type | Function
 ### Clients and subscribtions
 Server name | Type | Function
 --- | --- | ---
-`/processing/belt_interpreter/rects_firtered` | Topic | Publishes rectangles representing obstacles seen by the belt.
-`/processing/lidar_objects/obstacles` | Topic | Publishes circles representing obstacles seen by the lidar.
+`/processing/objects_classifier/objects` | Topic | Publishes rectangles, circles and segments representing obstacles seen by all captors.
+`/memory/map/get_objects` | Services | Publishes static or known obstacles.
 
 # How it works
 
