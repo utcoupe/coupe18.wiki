@@ -6,9 +6,9 @@ This program determines the shortest path between two positions, avoiding obstac
     - Package created with a cleaner code than P15/P17
     - The program can only load barriers from an image.
 - **v0.0.1 (A17/P18) @Mindstan**
-    - The program is connected with [`belt_interpreter`](processing_belt_interpreter) and [`lidar_objects`](wiki/processing_lidar_objects)
+    - The program is connected with [`belt_interpreter`](processing_belt_interpreter) and [`lidar_objects`](https://github.com/utcoupe/obstacle_detector)
 - **v0.0.1 (P18) @Mindstan**
-    - The program is conected with [`objects_classifier`](processing_objects_classifier) and [`map`](memory_map)
+    - The program is conected with [`objects_classifier`](recognition_objects_classifier) and [`map`](memory_map)
     - The safety margin is now a dynamic parameter
 
 # Configuration
@@ -23,7 +23,7 @@ Server name | Type | Function
 ### Clients and subscribtions
 Server name | Type | Function
 --- | --- | ---
-`/processing/objects_classifier/objects` | Topic | Publishes rectangles, circles and segments representing obstacles seen by all captors.
+`/recognition/objects_classifier/objects` | Topic | Publishes rectangles, circles and segments representing obstacles seen by all captors.
 `/memory/map/get_objects` | Service | Publishes static or known obstacles.
 
 # How it works
