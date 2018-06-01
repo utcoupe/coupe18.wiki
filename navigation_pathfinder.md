@@ -7,6 +7,9 @@ This program determines the shortest path between two positions, avoiding obstac
     - The program can only load barriers from an image.
 - **v0.0.1 (A17/P18) @Mindstan**
     - The program is connected with [`belt_interpreter`](wiki/processing_belt_interpreter) and [`lidar_objects`](wiki/processing_lidar_objects)
+- **v0.0.1 (P18) @Mindstan**
+    - The program is conected with [`objects_classifier`](wiki/processing_objects_classifier) and [`map`](wiki/memory_map)
+    - The safety margin is now a dynamic parameter
 
 # Configuration
 This program loads the static obstacles (in our case the table shape) from an image with the path `ros_ws/src/navigation_pathfinder/def/map.bmp`. We're using the C++ SFML library in order to load and read it. In option, by using `dynamic_reconfigure` (gui or command line) you can enable the generation of a debug image every time the program finds a path and temporary edit the safety margin applied on dynamic objects.
