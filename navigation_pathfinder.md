@@ -6,9 +6,9 @@ This program determines the shortest path between two positions, avoiding obstac
     - Package created with a cleaner code than P15/P17
     - The program can only load barriers from an image.
 - **v0.0.1 (A17/P18) @Mindstan**
-    - The program is connected with [`belt_interpreter`](wiki/processing_belt_interpreter) and [`lidar_objects`](wiki/processing_lidar_objects)
+    - The program is connected with [`belt_interpreter`](processing_belt_interpreter) and [`lidar_objects`](wiki/processing_lidar_objects)
 - **v0.0.1 (P18) @Mindstan**
-    - The program is conected with [`objects_classifier`](wiki/processing_objects_classifier) and [`map`](wiki/memory_map)
+    - The program is conected with [`objects_classifier`](processing_objects_classifier) and [`map`](memory_map)
     - The safety margin is now a dynamic parameter
 
 # Configuration
