@@ -53,7 +53,9 @@ At each end step, we clear the previous position list and copy inside it the new
 ***2) The path recovery***
 
 We know there is at least one path between the stating position and the target position, and we have a grid representing all distances to the starting position for each cases.; to find one of the shortest path you travel from the target position to the starting position by crossing the cases having their distance strictly lower than that of the previous one. As it can be a few cases with the same distance, the choice of the next case is totally arbitrary. When we arrive on the starting position, we invert the path and we obtain a "raw" way to follow, which can be smoothed.
+![Raw path](https://github.com/utcoupe/coupe18/raw/wiki/ressources/navigation_pathfinder/img/raw_path.png)
 
 ***3) Path smoothing (optional)***
 
 Often, doing only 90° angles isn't very optimal and adapted, and some waypoints aren't needed. We proceed then at a path smoothing in order to remove useless points and to decrease the real distance to travel. In our case, we consider that for a given point, if by testing each point starting from the end of the path it is posible to draw a line between the 2 points without meeting any obstacles. We stop the analyse at first positive answer, we remove all the points between this two ones and we do the same thing for the next point. The main advantage of this algorithm is the fact that it does all necessary eliminations starting from the first point, in opposite at other smoothing algorithms However there are floor problems hard to avoid when we draw the lines. This is why we need security margins bigger than the size of the robot.
+![Smooth path](https://github.com/utcoupe/coupe18/raw/wiki/ressources/navigation_pathfinder/img/smooth_path.png)
