@@ -22,13 +22,13 @@ Server name | Type | Function
 `/processing/belt_interpreter/rects_firtered` | Topic | Publishes rectangles representing obstacles seen by the belt.
 `/processing/lidar_objects/obstacles` | Topic | Publishes circles representing obstacles seen by the lidar.
 
-# How it works (french)
+# How it works
 
-### Le "Pathfinder"
+### The "Pathfinder"
 
-#### L'algorithme
+#### The algorithm
 
-Le pathfinder ou chercheur de chemin utilise un algorithme (simplifié) de plus court chemin à origine unique, connu aussi sous les noms de parcours en largeur, BFS (Breadth First Search), ainsi que A* et Djikstra si on considère que la pondération (le coût de déplacement) est constante et positive.
+The pathfinder uses an (simplified) algorithm of shortest path with a unique origin, also known as BFS (Breadth First Search), as well as A* and Djikstra if we consider that the weight (move cost) is a positive constant.
 
 Dans notre cas, le graphe est un tableau de 2 dimensions où une case contient l'information si elle peut être traversée. Les transitions ou arcs sont les cases voisines dans une direction (par exemple N,S,E,W) et comme nous n'avons pas de pondération on considère que celle-ci vaut 1.
 
