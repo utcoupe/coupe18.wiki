@@ -32,7 +32,7 @@ The 2018 edition just ended! The team ended up staying at the 65th position with
 - _SOLVED_ For an action to be successful, the response message is checked for [a specific bool variable](https://github.com/utcoupe/coupe18/blob/1976df6647b2e4c2bd52d4e13c5adaf94a5d34bd/ros_ws/src/ai_scheduler/src/ai/tasks/order.py#L56) with specific names. Find a better way.
 - Add the possibility to fetch data from topic/service and to reuse it on later calls (ex: fetch pos of nearest cube, then send a message to actuators with this pos).
 - _SOLVED_ Add default timeouts for when action servers are not responding (=> ex: can't simulate a match with ax12 calls).
-- _SOLVED_Rethink the pretty print spammy thingy, and find a way to log infos (not using python print) so we can inspect .ros/logs when the strategy messed up (started from linux service) => Don't print the full tree each time, only print one line when actions start and finish.
+- _SOLVED_ Rethink the pretty print spammy thingy, and find a way to log infos (not using python print) so we can inspect .ros/logs when the strategy messed up (started from linux service) => Don't print the full tree each time, only print one line when actions start and finish.
 
 ### memory_map
 - The link with AI is kinda awkward: if for example the robot takes 8 balls from a container, ai/scheduler should move the map's balls into the robot's container in the map DB manually.
@@ -69,6 +69,7 @@ Too strict.
 
 ## Actuators workflow
 - On arm, do a test movement on all actuators
+- Connect AX12 to actuators_dispatcher isntead of directly inputting the action calls in scheduler.
 
 ## arduino_others
 - Add to `generate_arduino.sh` the generate roslib step (rosserial)
@@ -83,7 +84,7 @@ Too strict.
 ## Software architecture
 We do a lot of badass things, but I think the whole architecture is far too complicated for the cup ! We manage a lot of things that never happen and we do not manage a lot of problematic things that really happen !
 My advice is to make the architecture evolve, as a 2.0 version instead of improving it as a 1.1 version. Keep things simpler so we do not need 2 hours during the cup to debug a shitty small thing in the corner of the system 😛  
-==> Please, give exact solutions then :stuck_out_tongue:
+(==> See discussion on Slack)
 
 ## Robot communication
 - No communication between the robots this year
@@ -133,4 +134,4 @@ For next year, improve the concept !
 ==> change the board, using a board with a hardware counter (quadrature)
 ==> ask the UTT about their boards because they use the same controller for small robot motors and all is integrated
 - Try to move to a new base for the big robot ? (not mandatory, for now it's working and I think it's powerful enough)
-- **EXTREMELY IMPORTANT** : this year, both robots didn't do any balls/cubes actions because the movement is either imprecise, too harsh, non-adaptive or in general too flimsy. Find a way to have exact positioning (implement displacement strategies, find if the odom system has precision problems), and adapt PIDs/asserv code to have perfectly-moving robots (seriously, look at RCVA: their robots always go either zero-or-full speed (step 1 for us), the max speed is adapted based on the situation (step 2), and they never have movement imprecision (step 3). This is why their action mechanisms don't need to be position-forgiving.). **This is the first priority task before doing any special actions.** ==> the ROS navigation stack also has to be the first to be perfectly functioning!
+- **EXTREMELY IMPORTANT** : this year, both robots didn't do any balls/cubes actions because the movement is either imprecise, too harsh, non-adaptive or in general too flimsy. Find a way to have exact positioning (implement displacement strategies, find if the odom system has precision problems), and adapt PIDs/asserv code to have perfectly-moving robots (seriously, look at RCVA: their robots always go either zero-or-full speed (step 1 for us), the max speed is adapted based on the situation (step 2), and they never have movement imprecision (step 3). This is why their actuators don't need to be position-forgiving.). **This is the first priority task before doing any special actions.** ==> the ROS navigation stack also has to be the first to be perfectly functioning!
