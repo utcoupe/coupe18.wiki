@@ -1,0 +1,2 @@
+# Description
+Provides a lib to be imported from other node to make them detected by the system and to react to special events (arm for example). Contains also a node that maintain information about the state of the nodes connected through the lib.
