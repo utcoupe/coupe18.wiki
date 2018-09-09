@@ -43,8 +43,8 @@ StatusServices(
     [](const ai_game_manager::ArmRequest::ConstPtr &) {
             // Do something incredible on arm event
 });
-- A function returning void and taking as parameter `const ai_game_manager::GameStatus::ConstPtr&` that will be call with the new status.
 ```
+- A function returning void and taking as parameter `const ai_game_manager::GameStatus::ConstPtr&` that will be call with the new status.
 
 # Communication
 ## The library
