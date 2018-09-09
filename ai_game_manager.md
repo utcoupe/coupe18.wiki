@@ -39,9 +39,11 @@ Optionally, the constructor of `StatusServices` can take two pointers on a funct
 For example:
 ```
 StatusServices(
-        "namespace", "node_name", [](const ai_game_manager::ArmRequest::ConstPtr &){
+    "namespace",
+    "node_name",
+    [](const ai_game_manager::ArmRequest::ConstPtr &) {
             // Do something incredible on arm event
-        });
+});
 ```
 
 # Communication
