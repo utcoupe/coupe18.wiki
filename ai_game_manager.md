@@ -22,7 +22,7 @@ find_package(catkin REQUIRED COMPONENTS
     ai_game_manager
 )
 ```
-### C++ spécific:
+### C++ specific:
 First of all, the library must be included in your code:
 ```
 #include "ai_game_manager/init_service.h"
