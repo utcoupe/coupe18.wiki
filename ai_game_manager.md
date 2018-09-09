@@ -27,7 +27,7 @@ First of all, the library must be included in your code:
 ```
 #include "ai_game_manager/init_service.h"
 ```
-Then, you need to instantiate a `StatusServices object and call the member function `setReady` when you're done initializing your node:
+Then, you need to instantiate a `StatusServices` object and call the member function `setReady` when you're done initializing your node:
 ```
 StatusServices gameStatusSrv("namespace", "node_name");
 gameStatusSrv.setReady(true);
