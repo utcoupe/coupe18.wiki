@@ -35,7 +35,6 @@ gameStatusSrv.setReady(true);
 
 Optionally, the constructor of `StatusServices` can take two pointers on a function (`std::function`, works with lambdas):
 - A function returning void and taking as parameter `const ai_game_manager::ArmRequest::ConstPtr&` that will be call when an arm event is fired.
-- A function returning void and taking as parameter `const ai_game_manager::GameStatus::ConstPtr&` that will be call with the new status.
 For example:
 ```
 StatusServices(
@@ -44,6 +43,7 @@ StatusServices(
     [](const ai_game_manager::ArmRequest::ConstPtr &) {
             // Do something incredible on arm event
 });
+- A function returning void and taking as parameter `const ai_game_manager::GameStatus::ConstPtr&` that will be call with the new status.
 ```
 
 # Communication
