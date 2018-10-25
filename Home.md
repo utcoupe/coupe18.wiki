@@ -24,6 +24,8 @@ Here are some general articles that will introduce you to the system: what's the
 
 [[https://github.com/utcoupe/coupe18/blob/master/doc/software_architecture/simple_arch.png|alt=simple_arch]]
 
+<p align="center"><img src="img/utcoupe_archi_v2.7.png" alt="Archi v2.7" style="margin:auto"/></p>
+
 - **feedback**
     - [`webclient`](wiki/feedback_webclient) : web app that provides an easy way to manually publish on topics or send service/action requests, diagnose topic data and visualize many of the important nodes' elements.
     - [*`rviz`*](wiki/feedback_rviz) : we regularly use RViz, a well-known ROS tool that lets us visualize and debug our system with a real-time or simulated 3D render of the map, robots and virtual elements (collisions zones, waypoints, trajectories...).
