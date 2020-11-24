@@ -22,8 +22,6 @@ Here are some general articles that will introduce you to the system: what's the
 
 ### ROS Nodes
 
-[[https://github.com/utcoupe/coupe18/blob/master/doc/software_architecture/simple_arch.png|alt=simple_arch]]
-
 [2019 Edition](https://github.com/utcoupe/coupe19/wiki) Refactoring:
 
 <p align="center"><img src="img/utcoupe_archi_v2.7.png" alt="Archi v2.7" style="margin:auto"/></p>
@@ -62,3 +60,6 @@ Here are some general articles that will introduce you to the system: what's the
     - [`ard_hmi`](wiki/drivers_ard_hmi) : empty package that simply holds the message definitions used by rosserial in arduino/hmi.
     - [*`pico_flexx`*](wiki/ext_pico_flexx) : acts as a wrapper to the Pico Flexx 3D camera SDK framework.
     - [*`urg_node`*](wiki/ext_urg_node) : Hokuyo LiDAR driver. Connects to the Hokuyo (automatically finds the port) and published the raw scans on topic `/scan`. 
+
+
+[[https://github.com/utcoupe/coupe18/blob/master/doc/software_architecture/simple_arch.png|alt=simple_arch]]
