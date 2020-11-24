@@ -24,6 +24,8 @@ Here are some general articles that will introduce you to the system: what's the
 
 [[https://github.com/utcoupe/coupe18/blob/master/doc/software_architecture/simple_arch.png|alt=simple_arch]]
 
+[2019 Edition](https://github.com/utcoupe/coupe19/wiki) Refactoring:
+
 <p align="center"><img src="img/utcoupe_archi_v2.7.png" alt="Archi v2.7" style="margin:auto"/></p>
 
 - **feedback**
